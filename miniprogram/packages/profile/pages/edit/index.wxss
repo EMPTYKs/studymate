@@ -1,0 +1,93 @@
+.head {
+  padding: 8px 4px 14px;
+}
+
+.head .hero-title {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-strong);
+}
+
+.head .hero-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.profile-scroll {
+  white-space: nowrap;
+  margin-bottom: 9px;
+}
+
+.profile-chips {
+  display: inline-flex;
+  gap: 7px;
+  padding: 1px 1px 4px;
+}
+
+.profile-chip {
+  min-width: 100px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 0.5px solid var(--border);
+}
+
+.profile-chip.chip-active {
+  border-color: var(--primary);
+  background: var(--primary-weak);
+}
+
+.chip-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.chip-sub {
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 0;
+  border-top: 0.5px solid var(--border);
+  margin-top: 5px;
+}
+
+.remove-link {
+  color: var(--danger);
+  font-size: 11.5px;
+  padding: 4px 6px;
+}
+
+@media (min-width: 600px) {
+  .edit-page {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 900px) {
+  .edit-page {
+    max-width: 900px;
+    padding: 26px 28px 48px;
+  }
+
+  .head .hero-title {
+    font-size: 32px;
+  }
+
+  .head .hero-sub {
+    font-size: 13.5px;
+  }
+
+  .edit-page .card {
+    padding: 24px;
+  }
+}

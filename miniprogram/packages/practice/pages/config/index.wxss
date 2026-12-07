@@ -1,0 +1,91 @@
+.config-page {
+  padding-bottom: 110px;
+}
+
+.config-head {
+  padding: 8px 4px 14px;
+}
+
+.config-head .hero-title {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-strong);
+}
+
+.config-head .hero-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.config-label {
+  margin: 16px 0 8px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text-body);
+}
+
+.config-label:first-child {
+  margin-top: 0;
+}
+
+.chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 0;
+  margin-top: 10px;
+  border-top: 0.5px solid var(--border);
+}
+
+.seed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 0.5px solid var(--border);
+}
+
+.config-page .notice {
+  margin-top: 4px;
+}
+
+@media (min-width: 600px) {
+  .config-page {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 900px) {
+  .config-page {
+    max-width: 860px;
+    padding: 26px 28px 120px;
+  }
+
+  .config-head .hero-title {
+    font-size: 32px;
+  }
+
+  .config-head .hero-sub {
+    font-size: 13.5px;
+  }
+
+  .config-page .card {
+    padding: 24px;
+  }
+
+  .config-label {
+    font-size: 13.5px;
+    margin: 20px 0 10px;
+  }
+}

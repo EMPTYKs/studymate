@@ -1,0 +1,262 @@
+.profile-page {
+  padding-top: 24px;
+}
+
+/* ---------- 档案头部 ---------- */
+.profile-header {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 26px 22px 34px;
+  border-radius: 24px;
+  color: #ffffff;
+  margin-bottom: 0;
+  background:
+    radial-gradient(420px 280px at 100% -20%, rgba(255, 255, 255, 0.3), transparent 64%),
+    linear-gradient(135deg, #2f5bff 0%, #5a55ff 56%, #7c5cff 100%);
+  box-shadow: 0 18px 40px rgba(47, 91, 255, 0.24);
+}
+
+.profile-glow {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  right: -80px;
+  bottom: -100px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.avatar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 22px;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+
+.profile-eyebrow {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.profile-name {
+  margin-top: 4px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.profile-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.profile-local {
+  display: inline-flex;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 0.5px solid rgba(255, 255, 255, 0.22);
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.profile-edit {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 0.5px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.edit-svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---------- 统计卡片（叠在头部下方） ---------- */
+.stats-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  margin: -18px 12px 14px;
+  padding: 16px 8px;
+  border-radius: 20px;
+  box-shadow: 0 12px 28px rgba(31, 54, 104, 0.1);
+}
+
+.stats-card .stat {
+  flex: 1;
+  min-width: 0;
+}
+
+.stats-card .stat-value {
+  font-size: 25px;
+}
+
+.stats-card .stat-label {
+  font-size: 10.5px;
+}
+
+.stat-divider {
+  width: 0.5px;
+  height: 30px;
+  background: var(--border);
+}
+
+.link {
+  color: var(--primary);
+}
+
+.profile-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.menu-card {
+  padding: 2px 14px;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.menu-row:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--primary-weak) !important;
+  border: 0.5px solid rgba(61, 107, 255, 0.12);
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.menu-svg {
+  width: 18px;
+  height: 18px;
+}
+
+.storage-note {
+  padding: 4px 6px 12px;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.65;
+}
+
+/* ---------- 宽屏 ---------- */
+@media (min-width: 600px) {
+  .profile-page {
+    max-width: 720px;
+  }
+
+  .stats-card {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+}
+
+@media (min-width: 900px) {
+  .profile-page {
+    max-width: 880px;
+    padding: 26px 28px 48px;
+  }
+
+  .profile-header {
+    padding: 28px 28px 36px;
+    gap: 20px;
+  }
+
+  .avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: 24px;
+    font-size: 32px;
+  }
+
+  .profile-name {
+    font-size: 28px;
+  }
+
+  .profile-sub {
+    font-size: 13.5px;
+  }
+
+  .profile-edit {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .stats-card {
+    margin: -20px 28px 18px;
+    padding: 18px 10px;
+  }
+
+  .stats-card .stat-value {
+    font-size: 28px;
+  }
+
+  .menu-card {
+    padding: 4px 18px;
+  }
+
+  .menu-row {
+    padding: 16px 0;
+    gap: 14px;
+  }
+
+  .menu-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    font-size: 15px;
+  }
+}

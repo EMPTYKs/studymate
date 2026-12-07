@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "name": "通用教学范围模板",
+    "description": "按学段×年级×科目给出保守的通用出题范围。不是精确教材目录，不得宣称与现行教材章节一致。",
+    "verified": false,
+    "source": "CLAUDE.md 第 02 章默认出题范围（产品内部规范）",
+    "updatedAt": "2026-12-07",
+    "version": 1
+  },
+  "templates": [
+    { "stage": "kindergarten", "grades": [1], "subjectFamily": "math", "summary": "少量物品、颜色、形状、大小", "topics": ["5以内数量", "颜色辨认", "基本形状", "大小比较"], "excluded": [], "verified": false },
+    { "stage": "kindergarten", "grades": [1], "subjectFamily": "chinese", "summary": "听说、图物对应", "topics": ["日常用语", "看图说话", "简单儿歌"], "excluded": [], "verified": false },
+    { "stage": "kindergarten", "grades": [2], "subjectFamily": "math", "summary": "数量比较、分类、简单规律、空间", "topics": ["10以内数量", "分类", "简单规律", "上下前后"], "excluded": [], "verified": false },
+    { "stage": "kindergarten", "grades": [2], "subjectFamily": "chinese", "summary": "看图表达、故事理解", "topics": ["故事问答", "口语表达"], "excluded": [], "verified": false },
+    { "stage": "kindergarten", "grades": [3], "subjectFamily": "math", "summary": "数与量、简单加减、图形、排序", "topics": ["10以内加减", "图形组合", "排序"], "excluded": [], "verified": false },
+    { "stage": "kindergarten", "grades": [3], "subjectFamily": "chinese", "summary": "口语、前书写、可选拼音启蒙", "topics": ["拼音认读", "前书写", "口语表达"], "excluded": [], "verified": false },
+    { "stage": "kindergarten", "grades": [3], "subjectFamily": "english", "summary": "字母及词汇启蒙，避免超前学科化", "topics": ["26个字母", "日常词汇听读"], "excluded": [], "verified": false },
+    { "stage": "primary", "grades": [1], "subjectFamily": "math", "summary": "10/20/100以内数与加减、认识图形", "topics": ["20以内加减", "100以内数的认识", "常见图形"], "excluded": [], "verified": false },
+    { "stage": "primary", "grades": [2], "subjectFamily": "math", "summary": "表内乘除、进退位、长度与时间", "topics": ["表内乘法", "除法初步", "长度单位", "认识时间"], "excluded": [], "verified": false },
+    { "stage": "primary", "grades": [3], "subjectFamily": "math", "summary": "多位数乘除、周长面积初步", "topics": ["多位数乘一位数", "除数是一位数的除法", "长方形周长", "面积初步"], "excluded": [], "verified": false },
+    { "stage": "primary", "grades": [4], "subjectFamily": "math", "summary": "混合运算、运算律、小数", "topics": ["四则混合运算", "运算律", "小数加减法"], "excluded": [], "verified": false },
+    { "stage": "primary", "grades": [5], "subjectFamily": "math", "summary": "分数、小数乘除、简易方程、体积", "topics": ["分数加减", "小数乘除", "简易方程", "长方体体积"], "excluded": [], "verified": false },
+    { "stage": "primary", "grades": [6], "subjectFamily": "math", "summary": "分数、百分数、比例、圆、统计", "topics": ["分数乘除", "百分数", "比例", "圆", "统计图"], "excluded": [], "verified": false },
+    { "stage": "primary", "grades": [1, 2], "subjectFamily": "chinese", "summary": "拼音、识字、基础词句", "topics": ["拼音", "常用字词", "简单句子"], "excluded": [], "verified": false },
+    { "stage": "primary", "grades": [3, 4], "subjectFamily": "chinese", "summary": "词句、段落、阅读、习作", "topics": ["词语搭配", "段落理解", "古诗", "习作"], "excluded": [], "verified": false },
+    { "stage": "primary", "grades": [5, 6], "subjectFamily": "chinese", "summary": "阅读策略、习作、古诗、综合复习", "topics": ["阅读理解", "古诗文", "习作"], "excluded": [], "verified": false },
+    { "stage": "primary", "grades": [3, 4], "subjectFamily": "english", "summary": "基础词汇、简单句、日常对话", "topics": ["日常词汇", "简单句", "问候对话"], "excluded": [], "verified": false },
+    { "stage": "primary", "grades": [5, 6], "subjectFamily": "english", "summary": "时态入门、阅读、写作", "topics": ["一般现在时", "一般过去时", "短文阅读", "书面表达"], "excluded": [], "verified": false },
+    { "stage": "junior", "grades": [7], "subjectFamily": "math", "summary": "有理数、整式、方程、不等式、几何基础", "topics": ["有理数运算", "整式加减", "一元一次方程", "不等式", "相交线与平行线"], "excluded": [], "verified": false },
+    { "stage": "junior", "grades": [8], "subjectFamily": "math", "summary": "因式分解、分式、根式、函数、几何", "topics": ["因式分解", "分式", "二次根式", "一次函数", "全等三角形"], "excluded": [], "verified": false },
+    { "stage": "junior", "grades": [9], "subjectFamily": "math", "summary": "二次方程、二次函数、圆、概率、综合", "topics": ["一元二次方程", "二次函数", "圆", "概率"], "excluded": [], "verified": false },
+    { "stage": "junior", "grades": [7, 8, 9], "subjectFamily": "chinese", "summary": "现代文、古诗文、写作", "topics": ["现代文阅读", "文言文", "古诗词", "写作"], "excluded": [], "verified": false },
+    { "stage": "junior", "grades": [7, 8, 9], "subjectFamily": "english", "summary": "英语综合听说读写", "topics": ["词汇", "语法", "阅读", "写作", "听力"], "excluded": [], "verified": false },
+    { "stage": "junior", "grades": [8, 9], "subjectFamily": "physics", "summary": "力热声光电磁与实验", "topics": ["力", "运动", "声", "光", "电", "实验"], "excluded": [], "verified": false },
+    { "stage": "junior", "grades": [9], "subjectFamily": "chemistry", "summary": "物质、反应、实验与安全", "topics": ["物质构成", "化学式", "化学方程式", "实验安全"], "excluded": [], "verified": false },
+    { "stage": "junior", "grades": [7, 8], "subjectFamily": "biology", "summary": "细胞、人体、植物、生态", "topics": ["细胞", "人体系统", "植物", "生态系统"], "excluded": [], "verified": false },
+    { "stage": "junior", "grades": [7, 8, 9], "subjectFamily": "history", "summary": "时序、史料、因果", "topics": ["中国古代史", "近代史", "世界史"], "excluded": [], "verified": false },
+    { "stage": "junior", "grades": [7, 8], "subjectFamily": "geography", "summary": "地图、自然、人文、区域", "topics": ["经纬度", "地图", "气候", "中国地理"], "excluded": [], "verified": false },
+    { "stage": "junior", "grades": [7, 8, 9], "subjectFamily": "morality", "summary": "规则、权利义务、情景分析", "topics": ["规则", "权利义务", "情景分析"], "excluded": [], "verified": false }
+  ]
+}

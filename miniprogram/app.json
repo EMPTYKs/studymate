@@ -1,0 +1,115 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/specialty/index",
+    "pages/banks/index",
+    "pages/review/index",
+    "pages/profile/index"
+  ],
+  "subpackages": [
+    {
+      "root": "packages/practice",
+      "pages": [
+        "pages/config/index",
+        "pages/session/index",
+        "pages/result/index"
+      ]
+    },
+    {
+      "root": "packages/banks",
+      "pages": [
+        "pages/detail/index"
+      ]
+    },
+    {
+      "root": "packages/importer",
+      "pages": [
+        "pages/index/index"
+      ]
+    },
+    {
+      "root": "packages/ai",
+      "pages": [
+        "pages/index/index"
+      ]
+    },
+    {
+      "root": "packages/report",
+      "pages": [
+        "pages/index/index"
+      ]
+    },
+    {
+      "root": "packages/parent",
+      "pages": [
+        "pages/index/index",
+        "pages/grading/index"
+      ]
+    },
+    {
+      "root": "packages/profile",
+      "pages": [
+        "pages/edit/index",
+        "pages/backup/index"
+      ]
+    },
+    {
+      "root": "packages/onboarding",
+      "pages": [
+        "pages/index/index"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarTextStyle": "@navTxtStyle",
+    "navigationBarTitleText": "每日练",
+    "navigationBarBackgroundColor": "@navBgColor",
+    "backgroundColor": "@bgColor",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#98A2B3",
+    "selectedColor": "#3D6BFF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/specialty/index",
+        "text": "专项",
+        "iconPath": "images/tabbar/specialty.png",
+        "selectedIconPath": "images/tabbar/specialty-active.png"
+      },
+      {
+        "pagePath": "pages/banks/index",
+        "text": "题库",
+        "iconPath": "images/tabbar/banks.png",
+        "selectedIconPath": "images/tabbar/banks-active.png"
+      },
+      {
+        "pagePath": "pages/review/index",
+        "text": "复习",
+        "iconPath": "images/tabbar/review.png",
+        "selectedIconPath": "images/tabbar/review-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "images/tabbar/profile.png",
+        "selectedIconPath": "images/tabbar/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "resizable": true,
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "darkmode": true,
+  "themeLocation": "theme.json"
+}

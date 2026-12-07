@@ -1,0 +1,503 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studymate.local/schemas/dpqb-3.0.schema.json",
+  "title": "DPQB 3.0 每日练开放题库协议",
+  "description": "首页练习题库交换格式。小程序导入器为最终校验权威；本 Schema 用于编辑器提示与外部 AI 约束。",
+  "type": "object",
+  "required": [
+    "format",
+    "schemaVersion",
+    "manifest",
+    "bank",
+    "questions",
+    "answerKeys"
+  ],
+  "properties": {
+    "format": { "const": "DPQB" },
+    "schemaVersion": { "type": "string", "pattern": "^3\\.\\d+\\.\\d+$" },
+    "manifest": { "$ref": "#/$defs/manifest" },
+    "bank": { "$ref": "#/$defs/bank" },
+    "curriculum": { "$ref": "#/$defs/curriculum" },
+    "generation": {
+      "type": "object",
+      "properties": {
+        "taskId": { "type": "string" },
+        "batchIndex": { "type": "integer", "minimum": 1 },
+        "totalBatches": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "questionIds"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "questionIds": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": true
+      }
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "content"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,96}$" },
+          "title": { "type": "string" },
+          "content": { "type": "array", "items": { "$ref": "#/$defs/contentBlock" }, "minItems": 1 },
+          "questionIds": { "type": "array", "items": { "type": "string" } },
+          "visibility": { "$ref": "#/$defs/visibility" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/asset" }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5000,
+      "items": { "$ref": "#/$defs/question" }
+    },
+    "answerKeys": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/answerKey" }
+    },
+    "explanations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/explanation" }
+    },
+    "rubrics": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/rubric" }
+    },
+    "knowledgePoints": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/knowledgePoint" }
+    },
+    "policies": {
+      "type": "object",
+      "properties": {
+        "mode": { "enum": ["practice", "exam"] },
+        "gradingMode": { "const": "final_submit" },
+        "shuffleQuestions": { "type": "boolean" },
+        "shuffleOptions": { "type": "boolean" },
+        "showAnswerBeforeSubmit": { "const": false },
+        "showAnalysisBeforeSubmit": { "const": false }
+      },
+      "additionalProperties": true
+    },
+    "pages": {
+      "type": "array",
+      "description": "图片试卷页面协议（可选）",
+      "items": {
+        "type": "object",
+        "required": ["pageId", "assetId", "rotation", "regions"],
+        "properties": {
+          "pageId": { "type": "string" },
+          "assetId": { "type": "string" },
+          "rotation": { "enum": [0, 90, 180, 270] },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "type", "rect"],
+              "properties": {
+                "id": { "type": "string" },
+                "questionId": { "type": "string" },
+                "type": { "enum": ["answer", "mask", "crop"] },
+                "answerKeyId": { "type": "string" },
+                "rect": {
+                  "type": "object",
+                  "required": ["x", "y", "width", "height"],
+                  "properties": {
+                    "x": { "type": "number", "minimum": 0, "maximum": 1 },
+                    "y": { "type": "number", "minimum": 0, "maximum": 1 },
+                    "width": { "type": "number", "minimum": 0, "maximum": 1 },
+                    "height": { "type": "number", "minimum": 0, "maximum": 1 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "extensions": { "type": "object" }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "visibility": {
+      "enum": ["question", "listening", "answer", "explanation", "parent_only"]
+    },
+    "manifest": {
+      "type": "object",
+      "required": ["packageId", "revision", "source", "verificationStatus"],
+      "properties": {
+        "packageId": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,96}$" },
+        "revision": { "type": "integer", "minimum": 1 },
+        "source": { "enum": ["ai_generated", "builtin", "imported", "user_created", "generated"] },
+        "language": { "type": "string" },
+        "verificationStatus": { "enum": ["verified", "unverified", "user_confirmed"] },
+        "createdAt": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "bank": {
+      "type": "object",
+      "required": ["id", "title", "stage", "grade", "term", "subject"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,96}$" },
+        "title": { "type": "string", "minLength": 1 },
+        "stage": { "enum": ["kindergarten", "primary", "junior", "custom"] },
+        "grade": { "type": "integer", "minimum": 0, "maximum": 12 },
+        "term": { "enum": ["first", "second"] },
+        "subject": { "type": "string", "minLength": 1 },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "description": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "curriculum": {
+      "type": "object",
+      "properties": {
+        "schoolSystem": { "enum": ["6-3", "5-4", "custom"] },
+        "academicYear": { "type": "string" },
+        "edition": { "type": "string" },
+        "scopeVerified": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "contentBlock": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": [
+            "text",
+            "rich_text",
+            "math",
+            "chemistry",
+            "pinyin",
+            "phonetic",
+            "image",
+            "diagram",
+            "table",
+            "audio",
+            "material_ref",
+            "code",
+            "line_break"
+          ]
+        },
+        "value": { "type": "string" },
+        "assetId": { "type": "string" },
+        "materialId": { "type": "string" },
+        "language": { "type": "string" },
+        "visibility": { "$ref": "#/$defs/visibility" },
+        "alt": { "type": "string" },
+        "headers": { "type": "array", "items": { "type": "string" } },
+        "rows": { "type": "array", "items": { "type": "array", "items": { "type": "string" } } },
+        "fontSize": { "enum": ["sm", "md", "lg"] }
+      },
+      "additionalProperties": true
+    },
+    "asset": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["id", "type", "diagramType", "parameters", "visibility"],
+          "properties": {
+            "id": { "type": "string" },
+            "type": { "const": "diagram" },
+            "diagramType": {
+              "enum": [
+                "rectangle",
+                "triangle",
+                "circle",
+                "number_line",
+                "coordinate",
+                "bar_chart",
+                "fraction",
+                "circuit",
+                "force",
+                "shape"
+              ]
+            },
+            "parameters": { "type": "object" },
+            "visibility": { "$ref": "#/$defs/visibility" },
+            "alt": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": ["id", "type", "mimeType", "encoding", "data", "visibility"],
+          "properties": {
+            "id": { "type": "string" },
+            "type": { "enum": ["image", "audio"] },
+            "mimeType": {
+              "enum": [
+                "image/png",
+                "image/jpeg",
+                "image/webp",
+                "audio/mpeg",
+                "audio/mp4",
+                "audio/aac",
+                "audio/wav",
+                "audio/ogg",
+                "audio/x-m4a"
+              ]
+            },
+            "encoding": { "const": "base64" },
+            "data": { "type": "string", "minLength": 4 },
+            "width": { "type": "integer" },
+            "height": { "type": "integer" },
+            "duration": { "type": "number" },
+            "byteLength": { "type": "integer" },
+            "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "visibility": { "$ref": "#/$defs/visibility" },
+            "alt": { "type": "string" }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "option": {
+      "type": "object",
+      "required": ["id", "text"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "text": { "type": "string" },
+        "assetId": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "blank": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "kind": { "enum": ["text", "number", "fraction", "symbol", "pinyin", "word", "sentence"] },
+        "unit": { "type": "string" },
+        "placeholder": { "type": "string" },
+        "width": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "subject",
+        "type",
+        "difficulty",
+        "score",
+        "content",
+        "interaction"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,96}$" },
+        "revision": { "type": "integer", "minimum": 1 },
+        "subject": { "type": "string" },
+        "type": {
+          "enum": [
+            "single_choice",
+            "multiple_choice",
+            "true_false",
+            "fill_blank",
+            "number_input",
+            "fraction_input",
+            "ordering",
+            "matching",
+            "short_answer",
+            "essay",
+            "listening"
+          ]
+        },
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "score": { "type": "number", "exclusiveMinimum": 0 },
+        "knowledgePointIds": { "type": "array", "items": { "type": "string" } },
+        "content": { "type": "array", "items": { "$ref": "#/$defs/contentBlock" }, "minItems": 1 },
+        "interaction": { "type": "object" },
+        "speech": {
+          "type": "object",
+          "required": ["language", "text"],
+          "properties": {
+            "language": { "type": "string" },
+            "text": { "type": "string" },
+            "readOptions": { "type": "boolean" },
+            "repeat": { "type": "integer", "minimum": 1, "maximum": 5 },
+            "rate": { "type": "number", "minimum": 0.5, "maximum": 2 }
+          }
+        },
+        "materialId": { "type": "string" },
+        "parentId": { "type": "string" },
+        "source": { "type": "string" },
+        "verificationStatus": { "enum": ["verified", "unverified", "user_confirmed"] },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "extensions": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "answerKey": {
+      "type": "object",
+      "required": ["questionId", "revision", "answer"],
+      "properties": {
+        "questionId": { "type": "string" },
+        "revision": { "type": "integer", "minimum": 1 },
+        "answer": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["rule", "values"],
+              "properties": {
+                "rule": { "const": "choice" },
+                "values": { "type": "array", "items": { "type": "string" } },
+                "partialCredit": { "enum": ["none", "per_option"] }
+              }
+            },
+            {
+              "type": "object",
+              "required": ["rule", "value"],
+              "properties": {
+                "rule": { "const": "boolean" },
+                "value": { "type": "boolean" }
+              }
+            },
+            {
+              "type": "object",
+              "required": ["rule", "value"],
+              "properties": {
+                "rule": { "const": "number" },
+                "value": { "type": "string" },
+                "unit": { "type": "string" },
+                "tolerance": { "type": "number", "minimum": 0 }
+              }
+            },
+            {
+              "type": "object",
+              "required": ["rule", "numerator", "denominator"],
+              "properties": {
+                "rule": { "const": "fraction" },
+                "numerator": { "type": "integer" },
+                "denominator": { "type": "integer" },
+                "allowEquivalent": { "type": "boolean" }
+              }
+            },
+            {
+              "type": "object",
+              "required": ["rule", "blanks"],
+              "properties": {
+                "rule": { "const": "blanks" },
+                "blanks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "rule", "value"],
+                    "properties": {
+                      "id": { "type": "string" },
+                      "rule": { "enum": ["text", "number", "fraction"] },
+                      "value": { "type": "string" },
+                      "tolerance": { "type": "number" },
+                      "unit": { "type": "string" },
+                      "alternatives": { "type": "array", "items": { "type": "string" } },
+                      "caseSensitive": { "type": "boolean" }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": ["rule", "values"],
+              "properties": {
+                "rule": { "const": "ordering" },
+                "values": { "type": "array", "items": { "type": "string" } }
+              }
+            },
+            {
+              "type": "object",
+              "required": ["rule", "pairs"],
+              "properties": {
+                "rule": { "const": "matching" },
+                "pairs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["left", "right"],
+                    "properties": {
+                      "left": { "type": "string" },
+                      "right": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": ["rule"],
+              "properties": { "rule": { "const": "manual" } }
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "explanation": {
+      "type": "object",
+      "required": ["questionId", "summary"],
+      "properties": {
+        "questionId": { "type": "string" },
+        "revision": { "type": "integer" },
+        "summary": { "type": "string" },
+        "steps": { "type": "array", "items": { "type": "string" } },
+        "commonMistakes": { "type": "array", "items": { "type": "string" } },
+        "speech": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "rubric": {
+      "type": "object",
+      "required": ["questionId", "fullScore", "items"],
+      "properties": {
+        "questionId": { "type": "string" },
+        "revision": { "type": "integer" },
+        "fullScore": { "type": "number", "exclusiveMinimum": 0 },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "points"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "points": { "type": "number", "minimum": 0 }
+            }
+          }
+        },
+        "referenceAnswer": { "type": "string" },
+        "partialRule": { "type": "string" }
+      }
+    },
+    "knowledgePoint": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,96}$" },
+        "name": { "type": "string" },
+        "subject": { "type": "string" },
+        "stage": { "enum": ["kindergarten", "primary", "junior", "custom"] },
+        "grade": { "type": "integer" },
+        "prerequisiteIds": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

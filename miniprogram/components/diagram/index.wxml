@@ -1,0 +1,5 @@
+<view class="diagram-wrap">
+  <canvas type="2d" id="diagram-canvas" class="diagram-canvas" aria-label="{{label}}"></canvas>
+  <view wx:if="{{failed}}" class="diagram-fallback">{{label}}</view>
+  <view class="diagram-label">{{label}}</view>
+</view>

@@ -1,0 +1,393 @@
+.result-page {
+  padding-top: 24px;
+}
+
+/* ---------- 结果头部 ---------- */
+.result-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  border-radius: 24px;
+  color: #ffffff;
+  margin-bottom: 18px;
+  background:
+    radial-gradient(460px 300px at 96% -20%, rgba(255, 255, 255, 0.3), transparent 64%),
+    linear-gradient(135deg, #2f5bff 0%, #5a55ff 56%, #7c5cff 100%);
+  box-shadow: 0 18px 40px rgba(47, 91, 255, 0.24);
+}
+
+.result-eyebrow {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.result-top {
+  margin-top: 8px;
+}
+
+.result-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.result-sub {
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.result-score {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.score-num {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.score-max {
+  margin-left: 3px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.result-metrics {
+  display: flex;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 0.5px solid rgba(255, 255, 255, 0.25);
+}
+
+.metric {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  border-right: 0.5px solid rgba(255, 255, 255, 0.16);
+}
+
+.metric:last-child {
+  border-right: none;
+}
+
+.metric-num {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.metric-label {
+  margin-top: 3px;
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* ---------- 逐题解析 ---------- */
+.result-filters {
+  display: flex;
+  gap: 8px;
+  margin: -4px 0 14px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.result-item {
+  position: relative;
+  padding: 18px;
+  margin-bottom: 12px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.status-correct {
+  border-left-color: var(--success);
+}
+
+.status-incorrect {
+  border-left-color: var(--danger);
+}
+
+.status-partial,
+.status-pending_manual {
+  border-left-color: var(--warning);
+}
+
+.status-unanswered {
+  border-left-color: var(--border-strong);
+}
+
+.q-index {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.status-badge {
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: var(--bg-soft);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.badge-correct {
+  background: var(--success-weak);
+  color: var(--success);
+}
+
+.badge-incorrect {
+  background: var(--danger-weak);
+  color: var(--danger);
+}
+
+.badge-partial,
+.badge-pending_manual {
+  background: var(--warning-weak);
+  color: var(--warning);
+}
+
+.badge-unanswered {
+  background: var(--bg-soft);
+  color: var(--muted);
+}
+
+.badge-invalid {
+  background: var(--danger-weak);
+  color: var(--danger);
+}
+
+.result-question {
+  margin: 14px 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-strong);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.answer-block {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+
+.answer-row {
+  display: flex;
+  gap: 10px;
+  padding: 3px 0;
+  font-size: 13px;
+}
+
+.answer-label {
+  min-width: 56px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.answer-value {
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.answer-value.correct {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.explain-block {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 0.5px solid var(--border);
+}
+
+.explain-title {
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.explain-text {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.steps {
+  margin-top: 6px;
+}
+
+.step-row {
+  display: flex;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.step-index {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary-weak);
+  color: var(--primary);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.mistake-tip {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--warning-weak);
+}
+
+.kp-line {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.result-actions {
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ---------- 宽屏 ---------- */
+@media (min-width: 600px) {
+  .result-page {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 900px) {
+  .result-page {
+    max-width: 900px;
+    padding: 26px 28px 48px;
+  }
+
+  .result-hero {
+    padding: 28px;
+  }
+
+  .result-title {
+    font-size: 21px;
+  }
+
+  .score-num {
+    font-size: 50px;
+  }
+
+  .metric-num {
+    font-size: 19px;
+  }
+
+  .result-item {
+    padding: 20px;
+  }
+
+  .result-sub {
+    font-size: 12.5px;
+  }
+
+  .answer-row {
+    font-size: 14px;
+  }
+
+  .explain-text {
+    font-size: 14px;
+  }
+
+  .step-row {
+    font-size: 13.5px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+  }
+}
+/* ========== 成人模式：深色结果页 ========== */
+.adult-result {
+  --bg: #0b1220;
+  --bg-soft: #141f33;
+  --card: #101a2b;
+  --text: #e6edf7;
+  --text-strong: #ffffff;
+  --muted: #8b9ab3;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --primary: #5b8cff;
+  --primary-weak: rgba(91, 140, 255, 0.16);
+  --success: #34d399;
+  --success-weak: rgba(52, 211, 153, 0.14);
+  --danger: #f87171;
+  --danger-weak: rgba(248, 113, 113, 0.14);
+  --warning: #f0b352;
+  --warning-weak: rgba(240, 179, 82, 0.14);
+  --shadow-sm: 0 10px 24px rgba(2, 6, 16, 0.35);
+  background: #0b1220;
+  color: #e6edf7;
+}
+
+.adult-result .result-hero {
+  background:
+    radial-gradient(420px 220px at 100% 0%, rgba(91, 140, 255, 0.26), transparent 70%),
+    linear-gradient(150deg, #111a2c, #0b1220 75%);
+  border: 0.5px solid var(--border);
+  border-radius: 20px;
+}
+
+.adult-result .result-title {
+  color: #ffffff;
+}
+
+.adult-result .result-sub,
+.adult-result .result-eyebrow,
+.adult-result .metric-label {
+  color: var(--muted);
+}
+
+.adult-result .score-num,
+.adult-result .metric-num {
+  color: #ffffff;
+}
+
+.adult-result .card {
+  background: #101a2b;
+  border: 0.5px solid var(--border);
+}
+
+.adult-result .chip {
+  background: rgba(255, 255, 255, 0.04);
+  border: 0.5px solid var(--border);
+  color: #b9c8e2;
+}
+
+.adult-result .chip-active {
+  background: linear-gradient(135deg, #3f6fff, #5b8cff);
+  color: #ffffff;
+  border-color: transparent;
+}

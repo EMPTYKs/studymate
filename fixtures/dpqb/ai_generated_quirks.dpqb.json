@@ -1,0 +1,183 @@
+{
+  "format": "DPQB",
+  "schemaVersion": "3.0.0",
+  "manifest": {
+    "packageId": "pkg_ai_quirks_demo",
+    "revision": 1,
+    "source": "ai_generated",
+    "language": "zh-CN",
+    "verificationStatus": "unverified"
+  },
+  "bank": {
+    "id": "bank_ai_quirks_demo",
+    "title": "AI 生成格式差异示例",
+    "stage": "primary",
+    "grade": 2,
+    "term": "first",
+    "subject": "math",
+    "tags": ["AI 生成", "格式兼容"]
+  },
+  "curriculum": {
+    "schoolSystem": "6-3",
+    "academicYear": "2026-2027",
+    "edition": "custom",
+    "scopeVerified": false
+  },
+  "assets": [],
+  "materials": [],
+  "questions": [
+    {
+      "id": "q1",
+      "revision": 1,
+      "subject": "math",
+      "type": "number_input",
+      "difficulty": 1,
+      "score": 10,
+      "knowledgePointIds": ["k1"],
+      "content": [{ "type": "text", "value": "4 × 6 = ？" }],
+      "interaction": { "type": "number_input", "keyboard": "number" }
+    },
+    {
+      "id": "q2",
+      "revision": 1,
+      "subject": "math",
+      "type": "single_choice",
+      "difficulty": 2,
+      "score": 10,
+      "knowledgePointIds": ["k2"],
+      "content": [{ "type": "text", "value": "下面哪一个长度最接近一支普通铅笔？" }],
+      "interaction": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "q2_opt_a",
+            "content": [{ "type": "text", "value": "15米" }]
+          },
+          {
+            "id": "q2_opt_b",
+            "content": [{ "type": "text", "value": "15厘米" }]
+          },
+          {
+            "id": "q2_opt_c",
+            "content": [{ "type": "text", "value": "2米" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "revision": 1,
+      "subject": "math",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "score": 10,
+      "knowledgePointIds": ["k3"],
+      "content": [
+        { "type": "text", "value": "有4个篮子，每个篮子装6个苹果。一共有" },
+        { "type": "blank", "blankId": "q3_blank_1" },
+        { "type": "text", "value": "个苹果，平均分给8个小朋友，每人" },
+        { "type": "blank", "blankId": "q3_blank_2" },
+        { "type": "text", "value": "个。" }
+      ],
+      "interaction": {
+        "type": "fill_blank",
+        "blanks": [
+          { "id": "q3_blank_1", "keyboard": "number" },
+          { "id": "q3_blank_2", "keyboard": "number" }
+        ]
+      }
+    },
+    {
+      "id": "q4",
+      "revision": 1,
+      "subject": "math",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "score": 10,
+      "knowledgePointIds": ["k4"],
+      "content": [
+        { "type": "text", "value": "一根彩带长1米，第一次剪去28厘米，第二次剪去35厘米。两次一共剪去" },
+        { "type": "blank", "blankId": "q4_blank_1" },
+        { "type": "text", "value": "厘米，还剩" },
+        { "type": "blank", "blankId": "q4_blank_2" },
+        { "type": "text", "value": "厘米。" }
+      ],
+      "interaction": {
+        "type": "fill_blank",
+        "blanks": [
+          { "id": "q4_blank_1", "keyboard": "number" },
+          { "id": "q4_blank_2", "keyboard": "number" }
+        ]
+      }
+    }
+  ],
+  "answerKeys": [
+    {
+      "questionId": "q1",
+      "revision": 1,
+      "answer": { "rule": "number", "value": "24", "tolerance": 0 }
+    },
+    {
+      "questionId": "q2",
+      "revision": 1,
+      "answer": { "rule": "single_choice", "value": "q2_opt_b" }
+    },
+    {
+      "questionId": "q3",
+      "revision": 1,
+      "answer": {
+        "rule": "fill_blank",
+        "blanks": [
+          { "blankId": "q3_blank_1", "rule": "number", "value": "24", "tolerance": 0 },
+          { "blankId": "q3_blank_2", "rule": "number", "value": "3", "tolerance": 0 }
+        ]
+      }
+    },
+    {
+      "questionId": "q4",
+      "revision": 1,
+      "answer": {
+        "rule": "fill_blank",
+        "blanks": [
+          { "blankId": "q4_blank_1", "rule": "number", "value": "63", "tolerance": 0 },
+          { "blankId": "q4_blank_2", "rule": "number", "value": "37", "tolerance": 0 }
+        ]
+      }
+    }
+  ],
+  "explanations": [
+    {
+      "questionId": "q1",
+      "revision": 1,
+      "summary": "四六二十四，所以 4 × 6 = 24。"
+    },
+    {
+      "questionId": "q2",
+      "revision": 1,
+      "summary": "普通铅笔约 15 厘米。"
+    },
+    {
+      "questionId": "q3",
+      "revision": 1,
+      "summary": "4 × 6 = 24，24 ÷ 8 = 3。"
+    },
+    {
+      "questionId": "q4",
+      "revision": 1,
+      "summary": "1米=100厘米，28+35=63，100−63=37。"
+    }
+  ],
+  "rubrics": [],
+  "knowledgePoints": [
+    { "id": "k1", "name": "表内乘法" },
+    { "id": "k2", "name": "长度单位" },
+    { "id": "k3", "name": "乘除混合" },
+    { "id": "k4", "name": "长度单位换算与减法" }
+  ],
+  "policies": {
+    "mode": "practice",
+    "gradingMode": "final_submit",
+    "showAnswerBeforeSubmit": false,
+    "showAnalysisBeforeSubmit": false
+  }
+}

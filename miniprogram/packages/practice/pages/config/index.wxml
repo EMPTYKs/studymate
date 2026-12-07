@@ -1,0 +1,134 @@
+<view class="page page-tight config-page" style="--scale: {{fontScale}};">
+  <view class="config-head">
+    <view class="hero-title">{{preset === 'math' ? '口算练习' : preset === 'cognition' ? '幼儿认知' : '题库练习'}}</view>
+    <view class="hero-sub">{{profileName}} · {{gradeText}} · {{stageText}}</view>
+  </view>
+
+  <view wx:if="{{preset === 'math'}}" class="notice notice-warn">
+    范围：{{scopeText}}（通用教学范围，非精确教材目录；可在档案教材中设置已学范围）
+  </view>
+
+  <block wx:if="{{showMathConfig}}">
+    <view class="card">
+      <view class="config-label">运算类型</view>
+      <view class="chip-wrap">
+        <view
+          wx:for="{{ops}}"
+          wx:key="key"
+          class="chip {{item.active ? 'chip-active' : ''}}"
+          bindtap="onOpTap"
+          data-key="{{item.key}}"
+        >{{item.label}}</view>
+      </view>
+
+      <view class="config-label">数值范围</view>
+      <view class="chip-wrap">
+        <view
+          wx:for="{{maxOptions}}"
+          wx:key="value"
+          class="chip {{item.active ? 'chip-active' : ''}}"
+          bindtap="onMaxTap"
+          data-value="{{item.value}}"
+        >{{item.label}}</view>
+      </view>
+
+      <view class="config-label">题量</view>
+      <view class="chip-wrap">
+        <view
+          wx:for="{{countOptions}}"
+          wx:key="value"
+          class="chip {{item.active ? 'chip-active' : ''}}"
+          bindtap="onCountTap"
+          data-value="{{item.value}}"
+        >{{item.label}}</view>
+      </view>
+
+      <block wx:if="{{hasAddSub}}">
+        <view class="config-label">进位 / 借位</view>
+        <view class="chip-wrap">
+          <view class="chip {{carryMode === 'any' ? 'chip-active' : ''}}" bindtap="onCarryTap" data-mode="any">不限</view>
+          <view class="chip {{carryMode === 'yes' ? 'chip-active' : ''}}" bindtap="onCarryTap" data-mode="yes">需要进位/借位</view>
+          <view class="chip {{carryMode === 'no' ? 'chip-active' : ''}}" bindtap="onCarryTap" data-mode="no">不进位/不借位</view>
+        </view>
+
+        <view class="config-label">计算项数</view>
+        <view class="chip-wrap">
+          <view class="chip {{terms === 2 ? 'chip-active' : ''}}" bindtap="onTermTap" data-value="2">两项</view>
+          <view class="chip {{terms === 3 ? 'chip-active' : ''}}" bindtap="onTermTap" data-value="3">三项混合</view>
+        </view>
+      </block>
+
+      <view class="switch-row" wx:if="{{ops[3].active}}">
+        <view>
+          <view class="list-title">允许有余数</view>
+          <view class="list-sub">余数会作为单独空位批改</view>
+        </view>
+        <switch checked="{{allowRemainder}}" bindchange="onRemainderToggle" color="#3B6EF6" />
+      </view>
+
+      <view class="switch-row" wx:if="{{canNegative}}">
+        <view>
+          <view class="list-title">允许负数结果</view>
+          <view class="list-sub">初中阶段可开启</view>
+        </view>
+        <switch checked="{{allowNegative}}" bindchange="onNegativeToggle" color="#3B6EF6" />
+      </view>
+
+      <view class="config-label">限时</view>
+      <view class="chip-wrap">
+        <view
+          wx:for="{{timeOptions}}"
+          wx:key="value"
+          class="chip {{item.active ? 'chip-active' : ''}}"
+          bindtap="onTimeTap"
+          data-value="{{item.value}}"
+        >{{item.label}}</view>
+      </view>
+
+      <view class="seed-row">
+        <text class="muted">题目种子 {{seedText}}（当天同参数可复现）</text>
+        <text class="section-link" bindtap="onReroll">换一组</text>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="card">
+      <view class="between">
+        <view class="card-title">{{bankTitle || '未找到题库'}}</view>
+        <view class="badge {{bankVerified ? 'badge-ok' : 'badge-warn'}}">{{bankVerified ? '已核验' : '未核验'}}</view>
+      </view>
+      <view class="list-sub">{{bankCount}} 道题 · {{bankSubject}}</view>
+      <view class="config-label">题量</view>
+      <view class="chip-wrap">
+        <view
+          wx:for="{{countOptions}}"
+          wx:key="value"
+          class="chip {{item.active ? 'chip-active' : ''}}"
+          bindtap="onCountTap"
+          data-value="{{item.value}}"
+        >{{item.label}}</view>
+      </view>
+      <view class="config-label">限时</view>
+      <view class="chip-wrap">
+        <view
+          wx:for="{{timeOptions}}"
+          wx:key="value"
+          class="chip {{item.active ? 'chip-active' : ''}}"
+          bindtap="onTimeTap"
+          data-value="{{item.value}}"
+        >{{item.label}}</view>
+      </view>
+    </view>
+  </block>
+
+  <view class="notice">
+    正式练习必须整卷交卷后才显示答案、分数与解析；答题过程中不会泄露答案。退出可保存进度。
+  </view>
+
+  <view class="bottom-bar">
+    <button class="btn btn-primary btn-block" bindtap="onStart" disabled="{{starting}}">
+      {{starting ? '正在准备…' : '开始练习'}}
+    </button>
+  </view>
+</view>

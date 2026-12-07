@@ -1,0 +1,178 @@
+﻿<view class="page profile-page" style="--scale: {{fontScale}};">
+  <view class="profile-header">
+    <view class="profile-glow"></view>
+    <view class="avatar" style="background: rgba(255,255,255,0.2);">{{currentInitial}}</view>
+    <view class="flex1">
+      <view class="profile-eyebrow">{{mode === 'adult' ? 'ADULT MODE' : 'STUDENT PROFILE'}}</view>
+      <view class="profile-name">{{currentName}}</view>
+      <view class="profile-sub">{{currentSummary}}</view>
+      <view class="profile-local">{{mode === 'adult' ? '成人模式 · 无默认题库 · 数据仅存本机' : '本地档案 · 数据仅存本机'}}</view>
+    </view>
+    <view class="profile-edit" bindtap="onEditProfile">
+      <image class="edit-svg" src="/images/icons/pencil-white.png" mode="aspectFit" />
+    </view>
+  </view>
+
+  <view class="card stats-card">
+    <view class="stat">
+      <view class="stat-value">{{questionCount}}</view>
+      <view class="stat-label">{{mode === 'adult' ? '题包题目' : '题库题目'}}</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat">
+      <view class="stat-value">{{sessionCount}}</view>
+      <view class="stat-label">完成练习</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat">
+      <view class="stat-value link" bindtap="onGoBanks">{{bankCount}}</view>
+      <view class="stat-label">{{mode === 'adult' ? '题包数量' : '题库数量'}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text>学习档案</text>
+    <text class="section-link" bindtap="onEditProfile">编辑</text>
+  </view>
+  <view class="card">
+    <view
+      wx:for="{{profiles}}"
+      wx:key="id"
+      class="list-item"
+      bindtap="onSwitchProfile"
+      data-id="{{item.id}}"
+    >
+      <view class="profile-dot" style="background: {{item.color}};">{{item.initial}}</view>
+      <view class="flex1">
+        <view class="list-title">{{item.name}}</view>
+        <view class="list-sub">{{item.summary}}</view>
+      </view>
+      <view wx:if="{{item.active}}" class="badge badge-ok">当前</view>
+      <view wx:else class="badge">切换</view>
+    </view>
+    <button class="btn btn-ghost btn-block btn-sm" style="margin-top: 8px;" bindtap="onEditProfile">{{mode === 'adult' ? '管理档案与模式' : '管理档案与教材'}}</button>
+  </view>
+
+  <view class="section-title">
+    <text>学习与数据</text>
+  </view>
+  <view class="card menu-card">
+    <view class="menu-row" hover-class="press-soft" bindtap="onReport">
+      <view class="menu-icon" style="background: #FF7B9C;">
+        <image class="menu-svg" src="/images/icons/chart-brand.png" mode="aspectFit" />
+      </view>
+      <view class="flex1">
+        <view class="list-title">学习报告</view>
+        <view class="list-sub">正确率、趋势与建议</view>
+      </view>
+      <view class="chevron">›</view>
+    </view>
+    <view class="menu-row" hover-class="press-soft" bindtap="onGoReview">
+      <view class="menu-icon" style="background: #FF9F43;">
+        <image class="menu-svg" src="/images/icons/refresh-brand.png" mode="aspectFit" />
+      </view>
+      <view class="flex1">
+        <view class="list-title">{{mode === 'adult' ? '错题本与复习' : '错题与复习'}}</view>
+        <view class="list-sub">{{mode === 'adult' ? '错题重练、到期复习与掌握度' : '到期复习、薄弱知识点'}}</view>
+      </view>
+      <view class="chevron">›</view>
+    </view>
+    <view class="menu-row" hover-class="press-soft" bindtap="onBackup">
+      <view class="menu-icon" style="background: #5AC8A8;">
+        <image class="menu-svg" src="/images/icons/backup-brand.png" mode="aspectFit" />
+      </view>
+      <view class="flex1">
+        <view class="list-title">备份与恢复</view>
+        <view class="list-sub">上次备份：{{lastBackupText}}</view>
+      </view>
+      <view class="chevron">›</view>
+    </view>
+    <view class="menu-row" hover-class="press-soft" bindtap="onAi">
+      <view class="menu-icon" style="background: #B57BFF;">
+        <image class="menu-svg" src="/images/icons/sparkle-brand.png" mode="aspectFit" />
+      </view>
+      <view class="flex1">
+        <view class="list-title">{{mode === 'adult' ? '出题工坊' : 'AI 工坊'}}</view>
+        <view class="list-sub">{{mode === 'adult' ? '写题目要求，生成固定格式提示词' : '生成提示词，外部 AI 出题'}}</view>
+      </view>
+      <view class="chevron">›</view>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text>家长与设置</text>
+  </view>
+  <view class="card menu-card">
+    <view class="menu-row" hover-class="press-soft" bindtap="onParent">
+      <view class="menu-icon" style="background: #3B6EF6;">
+        <image class="menu-svg" src="/images/icons/lock-brand.png" mode="aspectFit" />
+      </view>
+      <view class="flex1">
+        <view class="list-title">{{mode === 'adult' ? '数据与安全' : '家长中心'}}</view>
+        <view class="list-sub">{{mode === 'adult' ? '备份、清除数据与本地隐私' : (parentPinSet ? '已设置 PIN · 批改与数据管理' : '未设置 PIN · 首次进入会引导设置')}}</view>
+      </view>
+      <view class="chevron">›</view>
+    </view>
+    <view class="menu-row" hover-class="press-soft" bindtap="onMenu" data-key="font">
+      <view class="menu-icon" style="background: #7A9BFF;">
+        <image class="menu-svg" src="/images/icons/text-brand.png" mode="aspectFit" />
+      </view>
+      <view class="flex1">
+        <view class="list-title">字体大小</view>
+        <view class="list-sub">{{fontSizeText}}</view>
+      </view>
+      <view class="chevron">›</view>
+    </view>
+    <view class="menu-row" hover-class="press-soft">
+      <view class="menu-icon" style="background: #9AA5B1;">
+        <image class="menu-svg" src="/images/icons/sun-brand.png" mode="aspectFit" />
+      </view>
+      <view class="flex1">
+        <view class="list-title">主题</view>
+        <view class="list-sub">{{themeText}}</view>
+      </view>
+      <view class="badge">自动</view>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text>帮助</text>
+  </view>
+  <view class="card menu-card">
+    <view class="menu-row" hover-class="press-soft" bindtap="onOnboarding">
+      <view class="menu-icon" style="background: #5AC8A8;">
+        <image class="menu-svg" src="/images/icons/compass-brand.png" mode="aspectFit" />
+      </view>
+      <view class="flex1">
+        <view class="list-title">使用引导</view>
+        <view class="list-sub">重新查看各模块入门说明</view>
+      </view>
+      <view class="chevron">›</view>
+    </view>
+    <view class="menu-row" hover-class="press-soft" bindtap="onMenu" data-key="privacy">
+      <view class="menu-icon" style="background: #FF7B9C;">
+        <image class="menu-svg" src="/images/icons/shield-brand.png" mode="aspectFit" />
+      </view>
+      <view class="flex1">
+        <view class="list-title">隐私说明</view>
+        <view class="list-sub">数据如何保存与使用</view>
+      </view>
+      <view class="chevron">›</view>
+    </view>
+    <view class="menu-row" hover-class="press-soft" bindtap="onMenu" data-key="about">
+      <view class="menu-icon" style="background: #9AA5B1;">
+        <image class="menu-svg" src="/images/icons/info-brand.png" mode="aspectFit" />
+      </view>
+      <view class="flex1">
+        <view class="list-title">关于每日练</view>
+        <view class="list-sub">版本与免责声明</view>
+      </view>
+      <view class="chevron">›</view>
+    </view>
+  </view>
+
+  <view class="storage-note">本地索引占用：{{storageText}}。题库与练习记录存放在小程序文件目录，卸载或清理微信可能丢失，请定期备份。</view>
+
+  <view class="safe-bottom"></view>
+</view>
+

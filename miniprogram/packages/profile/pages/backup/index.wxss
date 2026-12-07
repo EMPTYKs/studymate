@@ -1,0 +1,68 @@
+.head {
+  padding: 8px 4px 14px;
+}
+
+.head .hero-title {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-strong);
+}
+
+.head .hero-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.data-stats {
+  display: flex;
+  margin: 11px 0;
+  padding: 9px 0;
+  border-top: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+}
+
+.data-stat {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.created-box {
+  margin-top: 9px;
+  padding: 8px;
+  border-radius: 7px;
+  background: var(--success-weak);
+}
+
+.backup-fact {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+@media (min-width: 600px) {
+  .backup-page {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 900px) {
+  .backup-page {
+    max-width: 900px;
+    padding: 26px 28px 48px;
+  }
+
+  .head .hero-title {
+    font-size: 32px;
+  }
+
+  .head .hero-sub {
+    font-size: 13.5px;
+  }
+
+  .backup-page .card {
+    padding: 24px;
+  }
+}

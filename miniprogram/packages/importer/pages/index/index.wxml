@@ -1,0 +1,136 @@
+<view class="page page-tight import-page" style="--scale: {{fontScale}};">
+  <view class="import-head">
+    <view class="eyebrow">IMPORT CENTER</view>
+    <view class="hero-title">导入题库</view>
+    <view class="hero-sub">{{profileName}} · {{stageText}} · {{gradeText}}</view>
+  </view>
+
+  <view class="notice">
+    支持 DPQB JSON、JSONL、标准文本，也支持直接粘贴整段 AI 回复：可自动提取说明文字中的 JSON、Markdown 代码块，并修复单引号、全角标点、注释、尾逗号等常见问题。导入前会逐题校验，错误题目会被隔离。
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="field-label">目标科目</view>
+      <picker range="{{subjects}}" range-key="name" value="{{subjectIndex}}" bindchange="onSubjectChange">
+        <view class="picker-box">
+          <text>{{subjectName || '选择科目'}}</text>
+          <text class="chevron">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="field-label">题库名称（可选）</view>
+      <input class="input" placeholder="例如：三年级数学单元练习" value="{{title}}" bindinput="onTitleInput" />
+    </view>
+
+    <view class="row file-actions">
+      <button class="btn btn-ghost btn-sm" bindtap="onChooseFile">聊天文件</button>
+      <button class="btn btn-ghost btn-sm" bindtap="onPaste">剪贴板</button>
+      <button class="btn btn-ghost btn-sm" bindtap="onExample">示例</button>
+    </view>
+    <view wx:if="{{fileName}}" class="muted file-name">已选择：{{fileName}}</view>
+
+    <view class="field">
+      <view class="field-label">内容</view>
+      <textarea
+        class="textarea import-textarea"
+        placeholder="粘贴 DPQB JSON、JSONL、标准文本，或整段 AI 回复（可含说明文字与代码块）"
+        value="{{text}}"
+        bindinput="onTextInput"
+        maxlength="200000"
+      />
+    </view>
+
+    <button class="btn btn-primary btn-block" bindtap="onParse" disabled="{{parsing}}">
+      {{parsing ? '正在校验…' : '校验并预览'}}
+    </button>
+  </view>
+
+  <view wx:if="{{preview}}" class="card">
+    <view class="between">
+      <view class="card-title">{{preview.bankTitle}}</view>
+      <view class="badge badge-brand">{{preview.formatLabel}}</view>
+    </view>
+    <view wx:if="{{preview.notes.length > 0}}" class="auto-notes">
+      <view class="auto-notes-title">自动识别与修复</view>
+      <view wx:for="{{preview.notes}}" wx:key="*this" class="auto-note">· {{item}}</view>
+    </view>
+    <view class="preview-stats">
+      <view class="preview-stat">
+        <view class="stat-value">{{preview.valid}}</view>
+        <view class="stat-label">可导入</view>
+      </view>
+      <view class="preview-stat">
+        <view class="stat-value">{{preview.rejected}}</view>
+        <view class="stat-label">被隔离</view>
+      </view>
+      <view class="preview-stat">
+        <view class="stat-value">{{preview.duplicates}}</view>
+        <view class="stat-label">重复跳过</view>
+      </view>
+      <view class="preview-stat">
+        <view class="stat-value">{{preview.issueCount}}</view>
+        <view class="stat-label">错误</view>
+      </view>
+      <view class="preview-stat">
+        <view class="stat-value">{{preview.warningCount}}</view>
+        <view class="stat-label">提示</view>
+      </view>
+    </view>
+
+    <view wx:if="{{issues.length > 0}}" class="issue-list">
+      <view class="issue-title">校验详情</view>
+      <view class="issue-filters">
+        <view class="chip {{issueFilter === 'all' ? 'chip-active' : ''}}" bindtap="onIssueFilterTap" data-filter="all">
+          全部 {{issues.length}}
+        </view>
+        <view class="chip {{issueFilter === 'error' ? 'chip-active' : ''}}" bindtap="onIssueFilterTap" data-filter="error">
+          错误 {{preview.issueCount}}
+        </view>
+        <view class="chip {{issueFilter === 'warning' ? 'chip-active' : ''}}" bindtap="onIssueFilterTap" data-filter="warning">
+          提示 {{preview.warningCount}}
+        </view>
+      </view>
+      <view wx:if="{{filteredIssues.length === 0}}" class="muted issue-empty">该分类下没有内容。</view>
+      <view
+        wx:for="{{filteredIssues}}"
+        wx:key="key"
+        class="issue-row issue-{{item.level}}"
+        bindtap="onIssueTap"
+        data-message="{{item.message}}"
+      >
+        <view class="between">
+          <text class="issue-code">{{item.code}}</text>
+          <text class="badge {{item.level === 'error' ? 'badge-danger' : 'badge-warn'}}">{{item.level === 'error' ? '错误' : '提示'}}</text>
+        </view>
+        <view class="issue-message">{{item.message}}</view>
+        <view class="issue-path">{{item.path}}</view>
+        <view wx:if="{{item.suggestion}}" class="issue-suggest">建议：{{item.suggestion}}</view>
+      </view>
+    </view>
+
+    <view class="row preview-actions">
+      <button class="btn btn-ghost btn-sm flex1" bindtap="onCopyReport">复制报告</button>
+      <button class="btn btn-ghost btn-sm flex1" bindtap="onReset">重新填写</button>
+    </view>
+    <button class="btn btn-primary btn-block" bindtap="onCommit" disabled="{{committing || preview.valid === 0}}">
+      {{committing ? '正在写入题库…' : '确认导入 ' + preview.valid + ' 题'}}
+    </button>
+  </view>
+
+  <view class="card">
+    <view class="card-title">没有题源？</view>
+    <view class="muted" style="margin-bottom: 9px;">
+      使用 AI 工坊生成提示词，复制到 DeepSeek、豆包、Claude、ChatGPT 等外部 AI，再把生成的 JSON 带回这里导入。
+    </view>
+    <button class="btn btn-ghost btn-block btn-sm" bindtap="onAi">打开 AI 工坊</button>
+  </view>
+
+  <view class="notice notice-warn">
+    导入内容默认标记为「未核验」。请不要导入未经授权的教材、商业试卷或音频。图片必须是真实 Base64，不支持远程链接。
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

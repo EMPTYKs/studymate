@@ -1,0 +1,144 @@
+<view class="page review-page" style="--scale: {{fontScale}};">
+  <view class="review-head">
+    <view class="between">
+      <view class="flex1">
+        <view class="eyebrow">{{mode === 'adult' ? 'MISTAKE BOOK' : 'REVIEW CENTER'}}</view>
+        <view class="page-title">{{mode === 'adult' ? '错题本' : '复习'}}</view>
+        <view class="page-sub">{{mode === 'adult' ? profileName + ' · 错题重练、到期复习与薄弱点' : profileName + ' · 错题、到期与薄弱知识点'}}</view>
+      </view>
+      <view class="review-badge">
+        <view class="review-badge-num">{{mistakeCount}}</view>
+        <view class="review-badge-label">待巩固</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="segmented review-tabs">
+    <view class="seg-item {{tab === 'mistakes' ? 'seg-item-active' : ''}}" bindtap="onTabTap" data-tab="mistakes">
+      错题<text class="seg-count">{{mistakeCount}}</text>
+    </view>
+    <view class="seg-item {{tab === 'due' ? 'seg-item-active' : ''}}" bindtap="onTabTap" data-tab="due">
+      待复习<text class="seg-count">{{dueCount}}</text>
+    </view>
+    <view class="seg-item {{tab === 'mastery' ? 'seg-item-active' : ''}}" bindtap="onTabTap" data-tab="mastery">
+      薄弱点<text class="seg-count">{{masteryCount}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="skeleton-list">
+    <view class="skeleton skeleton-card"></view>
+    <view class="skeleton skeleton-card"></view>
+    <view class="skeleton skeleton-card"></view>
+  </view>
+
+  <block wx:elif="{{tab === 'mistakes'}}">
+    <view wx:if="{{hasMistakes}}">
+      <view class="row" style="margin-bottom: 10px;">
+        <button class="btn btn-primary flex1" bindtap="onRetryAllMistakes" disabled="{{starting}}">
+          重练未掌握错题
+        </button>
+      </view>
+      <view class="review-grid">
+        <view class="review-card mistake-row" wx:for="{{mistakes}}" wx:key="id">
+          <view class="between">
+            <view class="mistake-preview">{{item.preview}}</view>
+            <view class="badge {{item.mastered ? 'badge-ok' : 'badge-danger'}}">{{item.mastered ? '已掌握' : '待巩固'}}</view>
+          </view>
+          <view class="mistake-meta">
+            <text>{{item.subject}}</text>
+            <text>错 {{item.wrongCount}} 次</text>
+            <text>{{item.lastAt}}</text>
+          </view>
+          <view class="row mistake-actions">
+            <button
+              wx:if="{{item.hasQuestion}}"
+              class="btn btn-soft btn-sm"
+              bindtap="onRetryMistake"
+              data-qid="{{item.questionId}}"
+              data-bid="{{item.bankId}}"
+              disabled="{{starting}}"
+            >重练</button>
+            <button class="btn btn-danger btn-sm" bindtap="onArchive" data-id="{{item.id}}">移出</button>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:elif="{{!loading}}" class="card">
+      <view class="empty">
+        <view class="empty-icon">
+          <image class="empty-svg" src="/images/icons/check-brand.png" mode="aspectFit" />
+        </view>
+        <view class="empty-title">错题本是空的</view>
+        <view class="empty-desc">完成练习并交卷后，答错的客观题会自动进入这里。</view>
+        <button class="btn btn-primary btn-sm" style="margin-top: 10px;" bindtap="onGoPractice">去做练习</button>
+      </view>
+    </view>
+  </block>
+
+  <block wx:elif="{{tab === 'due'}}">
+    <view wx:if="{{hasDue}}">
+      <view class="notice">按当天、1、3、7、14、30 天安排复习；答错会缩短到次日。</view>
+      <button class="btn btn-primary btn-block" bindtap="onStartDue" disabled="{{starting}}" style="margin-bottom: 10px;">
+        开始复习 {{dueCount}} 道题
+      </button>
+      <view class="review-grid">
+        <view class="review-card due-row" wx:for="{{due}}" wx:key="id">
+          <view class="between">
+            <view class="mistake-preview">{{item.preview}}</view>
+            <view class="due-flag">{{item.dueLabel}}</view>
+          </view>
+          <view class="mistake-meta">
+            <text>{{item.subject}}</text>
+            <text>间隔 {{item.intervalDays}} 天</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:elif="{{!loading}}" class="card">
+      <view class="empty">
+        <view class="empty-icon">
+          <image class="empty-svg" src="/images/icons/clock-brand.png" mode="aspectFit" />
+        </view>
+        <view class="empty-title">今天没有到期复习</view>
+        <view class="empty-desc">继续保持练习，错题会按间隔自动排入复习队列。</view>
+        <button class="btn btn-primary btn-sm" style="margin-top: 10px;" bindtap="onGoPractice">继续练习</button>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view wx:if="{{hasMastery}}">
+      <view class="notice">掌握度根据历史正确率、近期表现、题目覆盖、复习与难度综合计算，数据不足时不做结论。</view>
+      <view class="review-grid">
+        <view class="review-card mastery-row" wx:for="{{mastery}}" wx:key="knowledgePointId">
+          <view class="between">
+            <view class="flex1">
+              <view class="list-title">{{item.name}}</view>
+              <view class="list-sub">{{item.subject}} · 样本 {{item.sampleCount}} 题</view>
+            </view>
+            <view class="mastery-score" style="color: {{item.levelColor}};">{{item.score}}</view>
+          </view>
+          <view class="mastery-bar">
+            <view class="mastery-fill" style="width: {{item.score}}%; background: {{item.levelColor}};"></view>
+          </view>
+          <view class="row" style="margin-top: 6px;">
+            <view class="badge" style="color: {{item.levelColor}};">{{item.level}}</view>
+            <text class="muted">{{item.advice}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:elif="{{!loading}}" class="card">
+      <view class="empty">
+        <view class="empty-icon">
+          <image class="empty-svg" src="/images/icons/chart-brand.png" mode="aspectFit" />
+        </view>
+        <view class="empty-title">还没有足够的练习数据</view>
+        <view class="empty-desc">完成几次练习后，这里会显示知识点掌握情况。</view>
+        <button class="btn btn-ghost btn-sm" style="margin-top: 10px;" bindtap="onGoReport">查看学习报告</button>
+      </view>
+    </view>
+  </block>
+
+  <view class="safe-bottom"></view>
+</view>

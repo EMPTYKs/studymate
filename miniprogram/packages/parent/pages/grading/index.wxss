@@ -1,0 +1,117 @@
+.head {
+  padding: 8px 4px 14px;
+}
+
+.head .hero-title {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-strong);
+}
+
+.head .hero-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.selected-head {
+  padding: 0 2px 8px;
+}
+
+.grade-card {
+  border-left: 3px solid var(--warning);
+}
+
+.q-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.question-text {
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text);
+}
+
+.answer-block {
+  background: var(--bg-soft);
+  border-radius: 7px;
+  padding: 7px 8px;
+  margin-bottom: 6px;
+}
+
+.reference {
+  background: var(--success-weak);
+}
+
+.answer-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.answer-value {
+  font-size: 13px;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.rubric-text {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+}
+
+.score-row .input,
+.score-row .btn {
+  height: 42px;
+  min-height: 42px;
+}
+
+.score-row .btn {
+  padding: 0 14px;
+}
+
+.score-input {
+  width: 80px;
+  text-align: center;
+  font-size: 16px;
+  min-height: 40px;
+}
+
+@media (min-width: 600px) {
+  .grading-page {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 900px) {
+  .grading-page {
+    max-width: 900px;
+    padding: 26px 28px 48px;
+  }
+
+  .head .hero-title {
+    font-size: 32px;
+  }
+
+  .head .hero-sub {
+    font-size: 13.5px;
+  }
+
+  .grade-card {
+    padding: 22px;
+  }
+}

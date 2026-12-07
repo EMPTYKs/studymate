@@ -1,0 +1,215 @@
+<view class="practice-page {{isAdult ? 'adult-session' : ''}}" style="--scale: {{fontScale}};">
+  <view wx:if="{{loading}}" class="loaded-state">
+    <view class="empty-title">正在加载练习…</view>
+  </view>
+  <view wx:elif="{{error}}" class="loaded-state">
+    <view class="empty-icon">
+      <image class="empty-svg" src="/images/icons/info-brand.png" mode="aspectFit" />
+    </view>
+    <view class="empty-title">无法继续</view>
+    <view class="empty-desc">{{error}}</view>
+    <button class="btn btn-primary btn-sm" style="margin-top: 12px;" bindtap="onBackHome">返回首页</button>
+  </view>
+  <block wx:else>
+    <view class="practice-top">
+      <view class="exit-btn" bindtap="onExit">退出</view>
+      <view class="progress-info">第 {{index + 1}} / {{total}} 题</view>
+      <view class="time-info">{{hasTimer ? '剩余 ' + remaining : elapsed}}</view>
+    </view>
+    <view class="progress practice-progress">
+      <view class="progress-inner" style="width: {{(index + 1) * 100 / total}}%;"></view>
+    </view>
+
+    <scroll-view scroll-y class="question-scroll" scroll-top="0">
+      <view class="question-card" wx:if="{{question}}">
+        <view class="q-meta">
+          <text>第 {{index + 1}} 题</text>
+          <text>{{question.typeLabel}} · {{question.score}} 分</text>
+        </view>
+
+        <block wx:for="{{question.blocks}}" wx:key="key">
+          <view
+            wx:if="{{item.type === 'text'}}"
+            class="q-text {{item.style === 'math' ? 'q-math' : ''}} {{item.style === 'pinyin' ? 'q-pinyin' : ''}} {{item.style === 'code' ? 'code-text' : ''}}"
+          >{{item.text}}</view>
+          <view wx:elif="{{item.type === 'image'}}" class="q-image-wrap">
+            <image wx:if="{{item.src}}" class="q-image" src="{{item.src}}" mode="widthFix" />
+            <view wx:else class="asset-missing">图片资源缺失：{{item.alt}}</view>
+          </view>
+          <diagram-view wx:elif="{{item.type === 'diagram'}}" asset="{{item.asset}}" />
+          <view wx:elif="{{item.type === 'table'}}" class="table-wrap">
+            <view wx:if="{{item.headers.length > 0}}" class="table-row table-head">
+              <view wx:for="{{item.headers}}" wx:for-item="cell" wx:for-index="ci" wx:key="ci" class="table-cell">{{cell}}</view>
+            </view>
+            <view wx:for="{{item.rows}}" wx:for-item="row" wx:for-index="ri" wx:key="ri" class="table-row">
+              <view wx:for="{{row}}" wx:for-item="cell" wx:for-index="ci" wx:key="ci" class="table-cell">{{cell}}</view>
+            </view>
+          </view>
+          <view wx:elif="{{item.type === 'space'}}" class="space-block"></view>
+        </block>
+
+        <view wx:if="{{question.hasAudio}}" class="audio-wrap">
+          <button class="btn btn-ghost btn-sm audio-btn" bindtap="onPlayAudio">
+            {{playing ? '播放中…' : '播放语音'}}
+          </button>
+          <text class="muted" wx:if="{{question.playLimit > 0}}">已播放 {{playedCount}} / {{question.playLimit}} 次</text>
+          <text class="muted" wx:elif="{{playedCount > 0}}">已播放 {{playedCount}} 次</text>
+        </view>
+
+        <!-- 选择题 -->
+        <view wx:if="{{question.shape === 'choice'}}" class="answer-area">
+          <view
+            wx:for="{{question.options}}"
+            wx:key="id"
+            class="option {{item.selected ? 'option-selected' : ''}}"
+            bindtap="onOptionTap"
+            data-id="{{item.id}}"
+          >
+            <view class="option-key">{{item.id}}</view>
+            <view class="option-text">{{item.text}}</view>
+            <view wx:if="{{item.selected}}" class="option-check">✓</view>
+          </view>
+          <view wx:if="{{question.isMulti}}" class="muted">多选题：可选择多个选项</view>
+        </view>
+
+        <!-- 判断题 -->
+        <view wx:if="{{question.shape === 'boolean'}}" class="answer-area bool-row">
+          <view class="bool-btn {{question.booleanValue === true ? 'bool-selected' : ''}}" bindtap="onBooleanTap" data-value="true">正确</view>
+          <view class="bool-btn {{question.booleanValue === false ? 'bool-selected' : ''}}" bindtap="onBooleanTap" data-value="false">错误</view>
+        </view>
+
+        <!-- 数字 -->
+        <view wx:if="{{question.shape === 'number'}}" class="answer-area number-row">
+          <input
+            class="input answer-input"
+            type="digit"
+            value="{{question.numberValue}}"
+            placeholder="输入答案"
+            confirm-type="next"
+            bindconfirm="onNext"
+            bindinput="onNumberInput"
+          />
+          <text wx:if="{{question.unit}}" class="unit">{{question.unit}}</text>
+        </view>
+
+        <!-- 分数 -->
+        <view wx:if="{{question.shape === 'fraction'}}" class="answer-area fraction-row">
+          <view class="fraction-col">
+            <input class="input fraction-input" type="number" value="{{question.fractionNum}}" placeholder="分子" confirm-type="next" bindconfirm="onNext" bindinput="onFractionInput" data-part="num" />
+            <view class="fraction-line"></view>
+            <input class="input fraction-input" type="number" value="{{question.fractionDen}}" placeholder="分母" confirm-type="next" bindconfirm="onNext" bindinput="onFractionInput" data-part="den" />
+          </view>
+          <text class="muted fraction-hint">填写后会自动组成分数，如 3/4</text>
+        </view>
+
+        <!-- 填空 -->
+        <view wx:if="{{question.shape === 'blanks'}}" class="answer-area">
+          <view wx:for="{{question.blanks}}" wx:key="id" class="blank-row">
+            <text class="blank-label">{{item.label || '空' + (index + 1)}}</text>
+            <input
+              class="input flex1"
+              type="{{item.numeric ? 'digit' : 'text'}}"
+              value="{{item.value}}"
+              placeholder="{{item.placeholder}}"
+              confirm-type="next"
+              bindconfirm="onNext"
+              bindinput="onBlankInput"
+              data-id="{{item.id}}"
+            />
+            <text wx:if="{{item.unit}}" class="unit">{{item.unit}}</text>
+          </view>
+        </view>
+
+        <!-- 主观题 -->
+        <view wx:if="{{question.shape === 'free_text'}}" class="answer-area">
+          <textarea
+            class="textarea"
+            value="{{question.freeText}}"
+            placeholder="写下你的答案或解题过程"
+            auto-height
+            maxlength="{{question.maxLength}}"
+            bindinput="onFreeTextInput"
+          />
+          <view class="muted">{{isAdult ? '主观题交卷后可自行评分，分数与报告会自动重算。' : '主观题交卷后由家长人工评分。'}}</view>
+        </view>
+
+        <!-- 排序 -->
+        <view wx:if="{{question.shape === 'ordering'}}" class="answer-area">
+          <view wx:for="{{question.orderingItems}}" wx:key="id" class="order-row">
+            <view class="order-index">{{index + 1}}</view>
+            <view class="flex1">{{item.text}}</view>
+            <view class="order-btns">
+              <view class="order-btn" bindtap="onOrderMove" data-index="{{index}}" data-dir="-1">↑</view>
+              <view class="order-btn" bindtap="onOrderMove" data-index="{{index}}" data-dir="1">↓</view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 匹配 -->
+        <view wx:if="{{question.shape === 'matching'}}" class="answer-area">
+          <view wx:for="{{question.matchingLeft}}" wx:key="id" class="match-row">
+            <view class="flex1">{{item.text}}</view>
+            <picker
+              range="{{question.matchingRightTexts}}"
+              value="{{item.pickIndex}}"
+              bindchange="onMatchPick"
+              data-left="{{item.id}}"
+            >
+              <view class="picker-box match-picker {{item.pickLabel ? 'match-picked' : ''}}">{{item.pickLabel || '选择匹配项'}}</view>
+            </picker>
+          </view>
+        </view>
+
+        <view class="flag-row">
+          <view>
+            <view class="muted">{{answeredCount}} 已答 · {{unansweredCount}} 未答</view>
+            <view class="save-state save-{{saveState}}">
+              {{saveState === 'saving' ? '正在自动保存…' : saveState === 'saved' ? '已自动保存' : saveState === 'error' ? '保存失败，请检查存储' : ''}}
+            </view>
+          </view>
+          <text class="flag-btn {{flagged ? 'flag-active' : ''}}" bindtap="onFlag">{{flagged ? '已标记' : '标记本题'}}</text>
+        </view>
+      </view>
+      <view wx:else class="loaded-state">
+        <view class="empty-title">题目加载失败</view>
+        <view class="empty-desc">请退出后重新进入练习。</view>
+      </view>
+      <view class="scroll-space"></view>
+    </scroll-view>
+
+    <view class="practice-bottom">
+      <button class="btn btn-ghost bottom-btn" bindtap="onPrev" disabled="{{index === 0}}">上一题</button>
+      <button class="btn btn-ghost bottom-btn" bindtap="onShowCard">答题卡</button>
+      <button wx:if="{{!isLast}}" class="btn btn-primary flex1 bottom-main" bindtap="onNext">下一题</button>
+      <button wx:else class="btn btn-primary flex1 bottom-main" bindtap="onSubmit" disabled="{{submitting}}">
+        {{submitting ? '提交中…' : '最终交卷'}}
+      </button>
+    </view>
+  </block>
+
+  <view wx:if="{{showCard}}" class="sheet-mask" bindtap="onHideCard">
+    <view class="sheet" catchtap="noop">
+      <view class="between">
+        <view class="card-title">答题卡</view>
+        <view class="muted">{{answeredCount}} 已答 · {{unansweredCount}} 未答</view>
+      </view>
+      <view class="card-legend">
+        <view class="legend-item"><view class="legend-dot legend-answered"></view>已答</view>
+        <view class="legend-item"><view class="legend-dot legend-unanswered"></view>未答</view>
+        <view class="legend-item"><view class="legend-dot legend-flagged"></view>标记</view>
+      </view>
+      <view class="card-grid">
+        <view
+          wx:for="{{cardItems}}"
+          wx:key="index"
+          class="card-cell {{item.answered ? 'cell-answered' : ''}} {{item.flagged ? 'cell-flagged' : ''}} {{item.current ? 'cell-current' : ''}}"
+          bindtap="onCardItemTap"
+          data-index="{{item.index}}"
+        >{{item.index + 1}}</view>
+      </view>
+      <view class="muted" style="margin-top: 8px;">答题卡只显示已答/未答/标记，不显示对错。</view>
+      <button class="btn btn-primary btn-block" style="margin-top: 10px;" bindtap="onSubmit" disabled="{{submitting}}">最终交卷</button>
+      <button class="btn btn-ghost btn-block" style="margin-top: 7px;" bindtap="onHideCard">继续答题</button>
+    </view>
+  </view>
+</view>

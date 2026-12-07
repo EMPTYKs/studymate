@@ -1,0 +1,173 @@
+.import-head {
+  padding: 8px 4px 14px;
+}
+
+.import-head .hero-title {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-strong);
+}
+
+.import-head .hero-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.file-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+}
+
+.file-actions .btn {
+  width: 100%;
+  min-width: 0;
+  padding: 0 8px;
+  font-size: 12.5px;
+}
+
+.file-name {
+  margin-top: 5px;
+}
+
+.import-textarea {
+  min-height: 160px;
+  font-family: Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.preview-stats {
+  display: flex;
+  margin: 10px 0;
+  padding: 9px 0;
+  border-top: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+}
+
+.auto-notes {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--primary-weak);
+}
+
+.auto-notes-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.auto-note {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--primary-strong);
+}
+
+.preview-stat {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.issue-list {
+  margin-bottom: 9px;
+}
+
+.issue-title {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.issue-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.issue-empty {
+  padding: 10px 0 14px;
+}
+
+.issue-row {
+  padding: 8px;
+  border-radius: 7px;
+  background: var(--bg-soft);
+  margin-bottom: 5px;
+}
+
+.issue-error {
+  border-left: 3px solid var(--danger);
+}
+
+.issue-warning {
+  border-left: 3px solid var(--warning);
+}
+
+.issue-code {
+  font-size: 10px;
+  color: var(--muted);
+  font-family: Menlo, monospace;
+}
+
+.issue-message {
+  font-size: 12.5px;
+  color: var(--text);
+  margin-top: 3px;
+}
+
+.issue-path {
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 2px;
+  word-break: break-all;
+}
+
+.issue-suggest {
+  font-size: 11px;
+  color: var(--primary);
+  margin-top: 2px;
+}
+
+.preview-actions {
+  margin-bottom: 7px;
+}
+
+@media (min-width: 600px) {
+  .import-page {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 900px) {
+  .import-page {
+    max-width: 900px;
+    padding: 26px 28px 48px;
+  }
+
+  .import-head .hero-title {
+    font-size: 32px;
+  }
+
+  .import-head .hero-sub {
+    font-size: 13.5px;
+  }
+
+  .import-textarea {
+    min-height: 240px;
+    font-size: 13px;
+  }
+
+  .file-actions {
+    gap: 10px;
+  }
+
+  .file-actions .btn {
+    font-size: 13px;
+  }
+}

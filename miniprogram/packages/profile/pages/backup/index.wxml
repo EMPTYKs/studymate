@@ -1,0 +1,83 @@
+<view class="page backup-page" style="--scale: {{fontScale}};">
+  <view class="head">
+    <view class="eyebrow">BACKUP</view>
+    <view class="hero-title">备份与恢复</view>
+    <view class="hero-sub">本地文件备份 · 不默认上传云端</view>
+  </view>
+
+  <view class="notice notice-warn">
+    微信清理缓存、卸载或更换手机可能丢失本地题库与学习记录。请定期备份，并把文件保存到电脑或可信位置。
+  </view>
+
+  <view class="card">
+    <view class="between">
+      <view>
+        <view class="card-title">本机数据</view>
+        <view class="muted">上次备份：{{lastBackupText}}</view>
+      </view>
+      <view class="badge">仅本机</view>
+    </view>
+    <view class="data-stats">
+      <view class="data-stat">
+        <view class="stat-value">{{profileCount}}</view>
+        <view class="stat-label">档案</view>
+      </view>
+      <view class="data-stat">
+        <view class="stat-value">{{bankCount}}</view>
+        <view class="stat-label">题库</view>
+      </view>
+      <view class="data-stat">
+        <view class="stat-value">{{questionCount}}</view>
+        <view class="stat-label">题目</view>
+      </view>
+      <view class="data-stat">
+        <view class="stat-value">{{sessionCount}}</view>
+        <view class="stat-label">练习</view>
+      </view>
+    </view>
+    <button class="btn btn-primary btn-block" bindtap="onCreate" disabled="{{creating}}">
+      {{creating ? '正在创建备份…' : '创建完整备份'}}
+    </button>
+
+    <view wx:if="{{lastCreatedName}}" class="created-box">
+      <view class="between">
+        <view class="flex1">
+          <view class="list-title">{{lastCreatedName}}</view>
+          <view class="list-sub">大小约 {{lastCreatedSize}}</view>
+        </view>
+        <view class="badge badge-ok">已创建</view>
+      </view>
+      <button wx:if="{{shareable}}" class="btn btn-ghost btn-block btn-sm" style="margin-top: 7px;" bindtap="onShare">
+        转发到聊天
+      </button>
+      <view wx:else class="muted" style="margin-top: 4px;">当前微信版本不支持直接转发文件，请使用聊天文件另行保存。</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">从备份恢复</view>
+    <view class="muted" style="margin-bottom: 8px;">
+      选择之前导出的备份 JSON 文件。恢复不会覆盖本地同 ID 数据，只补入缺失项，并会先显示预览。
+    </view>
+    <button class="btn btn-ghost btn-block" bindtap="onChooseRestore" disabled="{{restoring}}">
+      {{restoring ? '正在处理…' : '选择备份文件'}}
+    </button>
+    <view wx:if="{{restoreResult}}" class="notice" style="margin-top: 8px;">{{restoreResult}}</view>
+  </view>
+
+  <view wx:if="{{error}}" class="card">
+    <view class="notice notice-danger">{{error}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">备份说明</view>
+    <view class="backup-fact">· 包含档案昵称、年级、题库、练习与复习记录、学习报告数据。</view>
+    <view class="backup-fact">· 包含图片/音频资源与答案快照；主观题评分审计也会保留。</view>
+    <view class="backup-fact">· 不恢复家长 PIN 与设备级设置，避免覆盖本地隐私配置。</view>
+    <view class="backup-fact">· 备份文件含儿童学习数据，分享前请确认接收方与用途。</view>
+  </view>
+
+  <button class="btn btn-ghost btn-block btn-sm" bindtap="onPrivacy">隐私与备份注意事项</button>
+
+  <view class="safe-bottom"></view>
+</view>

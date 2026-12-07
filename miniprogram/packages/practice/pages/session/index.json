@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "答题",
+  "disableScroll": true,
+  "usingComponents": {
+    "diagram-view": "../../../../components/diagram/index"
+  }
+}

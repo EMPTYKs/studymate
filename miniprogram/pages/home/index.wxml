@@ -1,0 +1,315 @@
+﻿<view class="page home-page" style="--scale: {{fontScale}};">
+  <view wx:if="{{loading && !hasProfile}}" class="skeleton-page">
+    <view class="skeleton skeleton-hero"></view>
+    <view class="skeleton skeleton-card"></view>
+    <view class="skeleton skeleton-card"></view>
+    <view class="grid-3 skeleton-grid">
+      <view class="skeleton skeleton-tile"></view>
+      <view class="skeleton skeleton-tile"></view>
+      <view class="skeleton skeleton-tile"></view>
+    </view>
+  </view>
+
+  <view wx:elif="{{error}}" class="card">
+    <view class="empty">
+      <view class="empty-icon">
+        <image class="empty-svg" src="/images/icons/info-brand.png" mode="aspectFit" />
+      </view>
+      <view class="empty-title">加载失败</view>
+      <view class="empty-desc">{{error}}</view>
+      <button class="btn btn-primary btn-sm" style="margin-top: 13px;" bindtap="onPullDownRefresh">重试</button>
+    </view>
+  </view>
+
+  <block wx:elif="{{hasProfile}}">
+  <block wx:if="{{mode === 'adult'}}">
+    <view class="adult-page">
+      <view class="adult-hero">
+        <view class="adult-hero-top">
+          <view class="flex1">
+            <view class="adult-eyebrow">ADULT · FOCUS MODE</view>
+            <view class="adult-name">{{profileName}}</view>
+            <view class="adult-meta">{{profileSummary}}</view>
+          </view>
+          <view class="adult-switch" bindtap="onSwitchProfile">切换档案</view>
+        </view>
+
+        <view class="adult-metrics">
+          <view class="adult-metric">
+            <view class="adult-metric-num">{{adultStats.answered}}</view>
+            <view class="adult-metric-label">累计刷题</view>
+          </view>
+          <view class="adult-metric">
+            <view class="adult-metric-num">{{adultStats.accuracy}}<text class="adult-unit">%</text></view>
+            <view class="adult-metric-label">客观正确率</view>
+          </view>
+          <view class="adult-metric">
+            <view class="adult-metric-num">{{adultStats.mistakes}}</view>
+            <view class="adult-metric-label">错题待巩固</view>
+          </view>
+        </view>
+
+        <view class="adult-start" hover-class="press-soft" bindtap="onAdultStart">
+          <view class="flex1">
+            <view class="adult-start-title">继续刷题</view>
+            <view class="adult-start-sub">{{adultBanks.length > 0 ? '从最近题包取 10 题开始' : '还没有题包，先写要求生成一套'}}</view>
+          </view>
+          <view class="adult-start-arrow">→</view>
+        </view>
+      </view>
+
+      <view class="adult-grid">
+        <view
+          wx:for="{{adultTiles}}"
+          wx:key="key"
+          class="adult-tile"
+          hover-class="press-soft"
+          bindtap="onAdultTileTap"
+          data-key="{{item.key}}"
+        >
+          <view class="adult-tile-icon" style="background: {{item.color}};">
+            <image class="adult-tile-svg" src="{{item.icon}}" mode="aspectFit" />
+          </view>
+          <view class="adult-tile-label">{{item.label}}</view>
+          <view class="adult-tile-sub">{{item.sub}}</view>
+        </view>
+      </view>
+
+      <view class="section-title">
+        <text>我的题包</text>
+        <text class="section-link" bindtap="onSeeAllBanks">全部 ›</text>
+      </view>
+      <view wx:if="{{adultBanks.length > 0}}" class="card adult-bank-card">
+        <view
+          wx:for="{{adultBanks}}"
+          wx:key="id"
+          class="adult-bank-row"
+          hover-class="press-soft"
+          bindtap="onBankTap"
+          data-id="{{item.id}}"
+        >
+          <view class="adult-bank-dot"></view>
+          <view class="flex1">
+            <view class="list-title">{{item.title}}</view>
+            <view class="list-sub">{{item.count}} 题 · {{item.subjectLabel}}</view>
+          </view>
+          <view class="chevron">›</view>
+        </view>
+      </view>
+      <view wx:else class="card adult-empty">
+        <view class="adult-empty-title">还没有题包</view>
+        <view class="adult-empty-desc">成人模式没有默认题目。写下你要练什么，生成固定 DPQB 格式的提示词，交给 AI 出题后把回复粘贴回来导入。</view>
+        <button class="btn btn-primary btn-sm" style="margin-top: 12px;" bindtap="onAdultTileTap" data-key="create">去出题</button>
+      </view>
+
+      <view class="adult-note">没有内置题目 · 答案在交卷后显示 · 数据仅保存在本机</view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="home-hero">
+      <view class="home-hero-top">
+        <view class="flex1">
+          <view class="hero-eyebrow">{{greeting}} · 今天也要加油</view>
+          <view class="hero-name">{{profileName}}</view>
+          <view class="hero-meta">{{profileSummary}}</view>
+        </view>
+        <view class="hero-avatar" bindtap="onSwitchProfile">
+          <view class="avatar-letter">{{profileInitial}}</view>
+          <view class="avatar-switch">切换</view>
+        </view>
+      </view>
+
+      <view class="hero-stats">
+        <view class="hero-stat">
+          <view class="hero-stat-num">{{stats.totalQuestions}}</view>
+          <view class="hero-stat-label">累计题量</view>
+        </view>
+        <view class="hero-stat">
+          <view class="hero-stat-num">{{stats.activeDays}}</view>
+          <view class="hero-stat-label">学习天数</view>
+        </view>
+        <view class="hero-stat">
+          <view class="hero-stat-num">{{dueCount}}</view>
+          <view class="hero-stat-label">待复习</view>
+        </view>
+      </view>
+
+      <view class="hero-cta {{loading ? 'is-loading' : ''}}" bindtap="onQuickStart">
+        <view class="hero-cta-icon">
+          <image class="cta-svg" src="/images/icons/play-white.png" mode="aspectFit" />
+        </view>
+        <view class="flex1">
+          <view class="hero-cta-title">开始 10 题体验</view>
+          <view class="hero-cta-sub">内置原创题 · 无需导入</view>
+        </view>
+        <view class="hero-cta-arrow">
+          <image class="cta-arrow-svg" src="/images/icons/arrowRight-brand.png" mode="aspectFit" />
+        </view>
+      </view>
+    </view>
+
+    <view class="suggestion-card" hover-class="press-soft" bindtap="onSuggestion">
+      <view class="suggestion-icon">
+        <image class="suggestion-svg" src="/images/icons/sparkle-white.png" mode="aspectFit" />
+      </view>
+      <view class="flex1">
+        <view class="suggestion-title">{{suggestion.title}}</view>
+        <view class="suggestion-desc">{{suggestion.desc}}</view>
+      </view>
+      <view class="chevron">›</view>
+    </view>
+
+    <view class="home-layout">
+      <view class="home-main">
+        <view class="card today-card">
+      <view class="between">
+        <view>
+          <view class="eyebrow">TODAY PLAN</view>
+          <view class="card-title">今日计划</view>
+        </view>
+        <view class="pill pill-brand">{{progressDone}} / {{progressTotal}} 题</view>
+      </view>
+      <view class="progress today-progress">
+        <view class="progress-inner" style="width: {{progressPercent}}%;"></view>
+      </view>
+      <view class="week-strip">
+        <view
+          wx:for="{{week}}"
+          wx:key="date"
+          class="week-day {{item.active ? 'week-active' : ''}} {{item.today ? 'week-today' : ''}}"
+        >
+          <view class="week-dot">{{item.active ? '✓' : ''}}</view>
+          <text class="week-label">{{item.label}}</text>
+        </view>
+      </view>
+      <view class="daily-list">
+        <view
+          wx:for="{{dailyItems}}"
+          wx:key="id"
+          class="daily-row" hover-class="press-soft"
+          bindtap="onTaskTap"
+          data-route="{{item.route}}"
+        >
+          <view class="daily-status daily-{{item.state}}">{{item.state === 'done' ? '✓' : item.percent + '%'}}</view>
+          <view class="flex1">
+            <view class="daily-title">{{item.title}}</view>
+            <view class="daily-sub">{{item.doneCount}} / {{item.targetCount}} 题</view>
+          </view>
+          <view class="chevron">›</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{hasContinue}}" class="continue-card" hover-class="press-soft" bindtap="onContinue">
+      <view class="continue-icon">
+        <image class="continue-svg" src="/images/icons/clock-white.png" mode="aspectFit" />
+      </view>
+      <view class="flex1">
+        <view class="continue-title">继续上次练习</view>
+        <view class="continue-sub">{{continueTitle}} · {{continueState}}</view>
+      </view>
+      <view class="continue-arrow">›</view>
+    </view>
+
+    <view class="section-title">
+      <text>快捷入口</text>
+    </view>
+    <view class="grid-3 quick-grid">
+      <view
+        wx:for="{{tiles}}"
+        wx:key="key"
+        class="tile quick-tile" hover-class="press"
+        bindtap="onTileTap"
+        data-key="{{item.key}}"
+      >
+        <view class="tile-icon" style="background: {{item.color}};">
+          <image class="tile-svg" src="{{item.icon}}" mode="aspectFit" />
+        </view>
+        <view class="tile-label">{{item.label}}</view>
+        <view class="tile-sub">{{item.sub}}</view>
+      </view>
+    </view>
+
+    <view class="section-title">
+      <text>最近题库</text>
+      <text class="section-link" bindtap="onSeeAllBanks">全部 ›</text>
+    </view>
+    <view class="card list-card" wx:if="{{recentBanks.length > 0}}">
+      <view
+        wx:for="{{recentBanks}}"
+        wx:key="id"
+        class="bank-row" hover-class="press-soft"
+        bindtap="onBankTap"
+        data-id="{{item.id}}"
+      >
+        <view class="bank-icon">
+          <image class="bank-icon-svg" src="/images/icons/library-brand.png" mode="aspectFit" />
+        </view>
+        <view class="flex1">
+          <view class="bank-title">{{item.title}}</view>
+          <view class="bank-sub">{{item.count}} 题 · {{item.subjectLabel}}</view>
+        </view>
+        <view class="badge {{item.badge === '已核验' ? 'badge-ok' : 'badge-warn'}}">{{item.badge}}</view>
+        <view class="chevron">›</view>
+      </view>
+    </view>
+    <view wx:else class="card">
+      <view class="empty">
+        <view class="empty-icon">
+        <image class="empty-svg" src="/images/icons/library-brand.png" mode="aspectFit" />
+      </view>
+        <view class="empty-title">还没有题库</view>
+        <view class="empty-desc">可以导入 AI 生成的 DPQB 题库，或直接从内置题库开始。</view>
+        <button class="btn btn-soft btn-sm" style="margin-top: 11px;" bindtap="onTileTap" data-key="import">导入题库</button>
+      </view>
+    </view>
+
+    </view>
+
+      <view class="home-side">
+        <view class="section-title">
+          <text>学习概览</text>
+          <text class="section-link" bindtap="onSeeReview">复习 ›</text>
+        </view>
+        <view class="overview-card">
+          <view class="overview-item">
+            <view class="overview-num">{{stats.totalSessions}}</view>
+            <view class="overview-label">已完成练习</view>
+          </view>
+          <view class="overview-line"></view>
+          <view class="overview-item">
+            <view class="overview-num">{{stats.studyMinutes}}</view>
+            <view class="overview-label">学习分钟</view>
+          </view>
+          <view class="overview-line"></view>
+          <view class="overview-item">
+            <view class="overview-num">{{mistakeCount}}</view>
+            <view class="overview-label">待巩固错题</view>
+          </view>
+        </view>
+
+        <view class="home-footer">
+          <view class="home-footer-dot"></view>
+          <text>数据仅保存在本机 · 请定期在家长中心备份</text>
+        </view>
+      </view>
+    </view>
+    <view class="safe-bottom"></view>
+  </block>
+  </block>
+
+  <view wx:else class="card">
+    <view class="empty">
+      <view class="empty-icon">
+        <image class="empty-svg" src="/images/icons/compass-brand.png" mode="aspectFit" />
+      </view>
+      <view class="empty-title">欢迎使用每日练</view>
+      <view class="empty-desc">创建学习档案后即可开始练习。</view>
+      <button class="btn btn-primary btn-sm" style="margin-top: 11px;" bindtap="onOpenProfile">去创建档案</button>
+    </view>
+  </view>
+</view>
+
+
+
+

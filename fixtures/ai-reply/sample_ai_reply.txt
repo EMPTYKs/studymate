@@ -1,0 +1,62 @@
+好的，下面是我为你生成的二年级数学练习，可以直接导入：
+
+```json
+{
+  "format": "DPQB",
+  "schemaVersion": "3.0.0",
+  "manifest": {
+    "packageId": "pkg_ai_reply_demo",
+    "revision": 1,
+    "source": "ai_generated",
+    "language": "zh-CN",
+    "verificationStatus": "unverified"
+  },
+  "bank": {
+    "id": "bank_ai_reply_demo",
+    "title": "AI 回复示例 · 二年级数学",
+    "stage": "primary",
+    "grade": 2,
+    "term": "first",
+    "subject": "math"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "revision": 1,
+      "subject": "math",
+      "type": "number_input",
+      "difficulty": 1,
+      "score": 5,
+      "knowledgePointIds": [],
+      "content": [{ "type": "text", "value": "6 + 7 = ?" }],
+      "interaction": { "type": "number_input" },
+      "answer": "13",
+      "explanation": "6 + 7 = 13。"
+    },
+    {
+      "id": "q2",
+      "revision": 1,
+      "subject": "math",
+      "type": "single_choice",
+      "difficulty": 1,
+      "score": 5,
+      "knowledgePointIds": [],
+      "content": [{ "type": "text", "value": "下面哪个算式的结果是 8？" }],
+      "interaction": {
+        "type": "single_choice",
+        "options": [
+          { "id": "A", "text": "3 + 4" },
+          { "id": "B", "text": "4 + 4" },
+          { "id": "C", "text": "5 + 5" }
+        ]
+      },
+      "answer": "B",
+      "explanation": "4 + 4 = 8。"
+    }
+  ],
+  "knowledgePoints": [],
+  "policies": {}
+}
+```
+
+如果还需要更多题目或调整难度，请告诉我。

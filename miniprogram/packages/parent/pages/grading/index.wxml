@@ -1,0 +1,89 @@
+<view class="page grading-page" style="--scale: {{fontScale}};">
+  <view class="head">
+    <view class="eyebrow">MANUAL GRADING</view>
+    <view class="hero-title">人工批改</view>
+    <view class="hero-sub">主观题由家长评分，保存后报告与分数自动重算</view>
+  </view>
+
+  <view wx:if="{{!selectedId}}">
+    <view wx:if="{{sessions.length > 0}}" class="card">
+      <view class="list-item" wx:for="{{sessions}}" wx:key="id" bindtap="onSessionTap" data-id="{{item.id}}">
+        <view class="flex1">
+          <view class="list-title">{{item.title}}</view>
+          <view class="list-sub">{{item.profileName}} · {{item.time}} · {{item.pending}} 道待批改</view>
+        </view>
+        <view class="chevron">›</view>
+      </view>
+    </view>
+    <view wx:elif="{{!loading}}" class="card">
+      <view class="empty">
+        <view class="empty-icon">
+          <image class="empty-svg" src="/images/icons/check-brand.png" mode="aspectFit" />
+        </view>
+        <view class="empty-title">没有待批改的练习</view>
+        <view class="empty-desc">当练习包含简答、作文等主观题且已交卷时，会出现在这里。</view>
+      </view>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="between selected-head">
+      <view>
+        <view class="card-title">{{selectedTitle}}</view>
+        <view class="muted">{{selectedProfile}} · {{sessionState}}</view>
+      </view>
+      <view class="section-link" bindtap="onBackToList">返回列表</view>
+    </view>
+
+    <view wx:if="{{items.length === 0}}" class="card">
+      <view class="empty">
+        <view class="empty-title">本卷已全部批改完成</view>
+        <view class="empty-desc">分数与报告已重新计算。可以返回列表继续其他练习。</view>
+        <button class="btn btn-ghost btn-sm" style="margin-top: 10px;" bindtap="onBackToList">返回列表</button>
+      </view>
+    </view>
+
+    <view wx:for="{{items}}" wx:key="questionId" class="card grade-card">
+      <view class="between">
+        <view class="q-title">第 {{item.index}} 题 · {{item.typeLabel}}</view>
+        <view class="badge badge-warn">满分 {{item.maxScore}}</view>
+      </view>
+      <view class="question-text">{{item.preview}}</view>
+
+      <view class="answer-block">
+        <view class="answer-label">孩子的答案</view>
+        <view class="answer-value">{{item.userAnswer}}</view>
+      </view>
+
+      <view class="answer-block reference">
+        <view class="answer-label">参考答案 / 评分细则</view>
+        <view class="answer-value">{{item.reference}}</view>
+        <view wx:if="{{item.rubricText}}" class="rubric-text">{{item.rubricText}}</view>
+      </view>
+
+      <view class="score-row">
+        <input
+          class="input score-input"
+          type="digit"
+          placeholder="得分"
+          bindinput="onScoreInput"
+          data-qid="{{item.questionId}}"
+        />
+        <text class="muted">/ {{item.maxScore}} 分</text>
+        <button
+          class="btn btn-primary btn-sm"
+          bindtap="onSaveScore"
+          data-qid="{{item.questionId}}"
+          data-max="{{item.maxScore}}"
+          disabled="{{saving}}"
+        >保存评分</button>
+      </view>
+    </view>
+  </block>
+
+  <view class="notice">
+    评分只记录在当前设备。不要在没有查看孩子作答的情况下给出分数；分数会被保存为审计记录。
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

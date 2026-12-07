@@ -1,0 +1,130 @@
+﻿<view class="page parent-page" style="--scale: {{fontScale}};">
+  <view class="head">
+    <view class="eyebrow">PARENT MODE</view>
+    <view class="hero-title">家长中心</view>
+    <view class="hero-sub">PIN 仅用于防止儿童误操作，不用于高风险认证</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="card"><view class="empty"><view class="empty-title">正在加载…</view></view></view>
+
+  <block wx:elif="{{!unlocked}}">
+    <view class="card pin-card" wx:if="{{!pinSet}}">
+      <view class="pin-icon">
+        <image class="pin-svg" src="/images/icons/lock-white.png" mode="aspectFit" />
+      </view>
+      <view class="card-title">设置家长 PIN</view>
+      <view class="muted" style="margin-bottom: 14px;">
+        设置后，进入家长中心、导入题库、AI 工坊、编辑档案、备份与删除题库都需要 PIN。
+      </view>
+      <view class="field">
+        <view class="field-label">4 位数字 PIN</view>
+        <input class="input pin-input" type="number" password maxlength="4" value="{{pinInput}}" bindinput="onPinInput" placeholder="例如 2580" />
+      </view>
+      <view class="field">
+        <view class="field-label">再次输入</view>
+        <input class="input pin-input" type="number" password maxlength="4" value="{{pinConfirm}}" bindinput="onPinConfirmInput" placeholder="再次输入 PIN" />
+      </view>
+      <view wx:if="{{pinError}}" class="notice notice-danger">{{pinError}}</view>
+      <button class="btn btn-primary btn-block" bindtap="onSetupPin">设置并进入</button>
+      <view class="muted" style="margin-top: 10px;">如忘记 PIN，可在「我的」中重新设置（需重建本地数据或联系支持）。当前版本建议先备份。</view>
+    </view>
+
+    <view class="card pin-card" wx:else>
+      <view class="pin-icon">
+        <image class="pin-svg" src="/images/icons/lock-white.png" mode="aspectFit" />
+      </view>
+      <view class="card-title">输入家长 PIN</view>
+      <view class="field">
+        <input class="input pin-input" type="number" password maxlength="4" value="{{pinInput}}" bindinput="onPinInput" placeholder="请输入 4 位 PIN" focus />
+      </view>
+      <view wx:if="{{pinError}}" class="notice notice-danger">{{pinError}}</view>
+      <button class="btn btn-primary btn-block" bindtap="onVerifyPin" disabled="{{pinInput.length !== 4}}">进入家长中心</button>
+    </view>
+
+    <view class="notice">
+      孩子模式可自由练习、交卷、查看解析与复习，但不能修改档案、删除历史、导入题库或进入 AI 工坊。
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="parent-banner">
+      <view class="parent-banner-dot"></view>
+      <text>家长模式已开启。请勿在儿童端长期保持解锁状态，使用完毕后请退出。</text>
+    </view>
+
+    <view class="grid-2 parent-actions">
+      <view class="tile action" hover-class="press" bindtap="onGrading">
+        <view class="tile-icon" style="background: #FF9F43;">
+          <image class="tile-svg" src="/images/icons/check-white.png" mode="aspectFit" />
+        </view>
+        <view class="tile-label">人工批改</view>
+        <view class="tile-sub">{{pendingCount}} 道待批改</view>
+      </view>
+      <view class="tile action" hover-class="press" bindtap="onEditProfile">
+        <view class="tile-icon" style="background: #4DB3FF;">
+          <image class="tile-svg" src="/images/icons/user-white.png" mode="aspectFit" />
+        </view>
+        <view class="tile-label">档案与教材</view>
+        <view class="tile-sub">{{profileCount}} 个档案</view>
+      </view>
+      <view class="tile action" hover-class="press" bindtap="onBackup">
+        <view class="tile-icon" style="background: #5AC8A8;">
+          <image class="tile-svg" src="/images/icons/backup-white.png" mode="aspectFit" />
+        </view>
+        <view class="tile-label">备份与恢复</view>
+        <view class="tile-sub">{{lastBackupText}}</view>
+      </view>
+      <view class="tile action" hover-class="press" bindtap="onReport">
+        <view class="tile-icon" style="background: #FF7B9C;">
+          <image class="tile-svg" src="/images/icons/chart-white.png" mode="aspectFit" />
+        </view>
+        <view class="tile-label">学习报告</view>
+        <view class="tile-sub">真实统计数据</view>
+      </view>
+    </view>
+
+    <view class="section-title"><text>待批改练习</text></view>
+    <view wx:if="{{pendingSessions.length > 0}}" class="card">
+      <view wx:for="{{pendingSessions}}" wx:key="id" class="list-item" bindtap="onGradingSession" data-id="{{item.id}}">
+        <view class="flex1">
+          <view class="list-title">{{item.title}}</view>
+          <view class="list-sub">{{item.time}} · {{item.pending}} 道待批改</view>
+        </view>
+        <view class="chevron">›</view>
+      </view>
+    </view>
+    <view wx:else class="card">
+      <view class="empty">
+        <view class="empty-title">没有待批改的主观题</view>
+        <view class="empty-desc">完成含简答、作文等主观题的练习后，会出现在这里。</view>
+      </view>
+    </view>
+
+    <view class="section-title"><text>设置与数据</text></view>
+    <view class="card menu-card">
+      <view class="menu-row" bindtap="onPrivacy">
+        <view class="flex1">
+          <view class="list-title">数据与隐私</view>
+          <view class="list-sub">本地存储、PIN 与清除说明</view>
+        </view>
+        <view class="chevron">›</view>
+      </view>
+      <view class="menu-row" bindtap="onGoBanks">
+        <view class="flex1">
+          <view class="list-title">题库管理</view>
+          <view class="list-sub">删除未核验或不需要的题库</view>
+        </view>
+        <view class="chevron">›</view>
+      </view>
+    </view>
+
+    <button class="btn btn-danger btn-block btn-sm" bindtap="onClearData">清除全部本地数据</button>
+    <button class="btn btn-ghost btn-block btn-sm" style="margin-top: 7px;" bindtap="onLock">退出家长模式</button>
+
+    <view class="notice notice-warn" style="margin-top: 10px;">
+      清除数据无法恢复，请先到「备份与恢复」创建备份。备份文件包含学习记录，请勿随意转发。
+    </view>
+  </block>
+
+  <view class="safe-bottom"></view>
+</view>

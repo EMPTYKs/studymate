@@ -1,0 +1,219 @@
+﻿<view class="page specialty-page" style="--scale: {{fontScale}};">
+  <block wx:if="{{isAdult}}">
+    <view class="adult-studio">
+      <view class="adult-hero studio-hero">
+        <view class="adult-eyebrow">PROMPT → DPQB 3.0</view>
+        <view class="adult-name">出题工坊</view>
+        <view class="adult-meta">写下要练什么，生成固定格式提示词；交给外部 AI 出题，再把回复粘贴导入。</view>
+      </view>
+
+      <view class="studio-card">
+        <view class="studio-step">01 · 场景</view>
+        <view class="studio-chips">
+          <view
+            wx:for="{{adultPresets}}"
+            wx:key="*this"
+            class="studio-chip {{adultScenario === item ? 'studio-chip-active' : ''}}"
+            bindtap="onAdultPresetTap"
+            data-name="{{item}}"
+          >{{item}}</view>
+        </view>
+
+        <view class="studio-step">02 · 科目</view>
+        <picker range="{{adultSubjects}}" range-key="name" value="{{adultSubjectIndex}}" bindchange="onAdultSubjectChange">
+          <view class="studio-picker">{{adultSubjectName || '选择科目'}}<text class="studio-picker-arrow">›</text></view>
+        </picker>
+
+        <view class="studio-step">03 · 题目要求（范围、考点、难度、风格越具体越好）</view>
+        <textarea
+          class="studio-textarea"
+          value="{{adultRequirement}}"
+          placeholder="例如：考研数学一，极限与连续，10 道选择题，中等偏难，每题给出步骤和易错点；或：四级阅读同义替换 20 题。"
+          bindinput="onAdultRequirementInput"
+          maxlength="2000"
+        />
+        <view class="studio-hint">{{adultRequirement.length}} / 2000</view>
+
+        <view class="studio-row">
+          <view class="studio-count">
+            <text class="studio-count-btn" bindtap="onAdultCountMinus">−</text>
+            <text class="studio-count-num">{{adultCount}} 题</text>
+            <text class="studio-count-btn" bindtap="onAdultCountPlus">+</text>
+          </view>
+          <picker range="{{adultTypeOptions}}" value="{{adultTypeIndex}}" bindchange="onAdultTypeChange">
+            <view class="studio-type">{{adultTypeOptions[adultTypeIndex]}} ›</view>
+          </picker>
+        </view>
+
+        <view class="studio-fixed">
+          <view class="studio-fixed-dot"></view>
+          <text>输出固定为 DPQB 3.0 JSON：题目、答案键、解析、知识点齐全；交卷前不泄露答案。</text>
+        </view>
+
+        <button class="studio-generate" bindtap="generateAdultPrompt" disabled="{{adultGenerating}}">
+          {{adultGenerating ? '生成中…' : '生成固定格式提示词'}}
+        </button>
+      </view>
+
+      <view wx:if="{{adultPrompt}}" class="studio-card studio-result">
+        <view class="between">
+          <view class="studio-step">提示词已生成</view>
+          <text class="section-link" bindtap="resetAdultPrompt">清空</text>
+        </view>
+        <view class="studio-task">{{adultPromptTitle}}</view>
+        <scroll-view scroll-y class="studio-prompt"><text>{{adultPrompt}}</text></scroll-view>
+        <view class="studio-actions">
+          <button class="btn btn-primary btn-sm flex1" bindtap="copyAdultPrompt">复制提示词</button>
+          <button class="btn btn-soft btn-sm flex1" bindtap="importAdultPrompt">粘贴导入</button>
+        </view>
+        <view class="studio-tip">复制后发给 DeepSeek / 豆包 / Claude / ChatGPT，把整段回复粘贴到「导入」即可。</view>
+      </view>
+
+      <view class="studio-links">
+        <view class="studio-link" bindtap="importAdultPrompt">已有 AI 回复？直接导入 ›</view>
+        <view class="studio-link" bindtap="openPromptHistory">查看提示词记录 ›</view>
+      </view>
+      <view class="safe-bottom"></view>
+    </view>
+  </block>
+
+  <block wx:else>
+  <view class="specialty-hero">
+    <view class="specialty-eyebrow">FOCUS PRACTICE</view>
+    <view class="specialty-title">专项练习</view>
+    <view class="specialty-sub">{{profileName}} · {{profileSummary}}</view>
+    <view class="specialty-pill">
+      <view class="dot"></view>
+      <text>按科目 · 按知识点 · 可复现</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-x class="chip-scroll" enhanced show-scrollbar="{{false}}">
+    <view class="chip-row">
+      <view
+        wx:for="{{chips}}"
+        wx:key="key"
+        class="chip {{item.active ? 'chip-active' : ''}}"
+        bindtap="onChipTap"
+        data-key="{{item.key}}"
+      >
+        <text style="color: {{item.color}}; margin-right: 3px;">{{item.icon}}</text>{{item.name}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="feature-grid">
+    <view class="card arithmetic-card" hover-class="press-soft" bindtap="onArithmetic">
+      <view class="between">
+        <view class="row">
+          <view class="arith-icon">
+            <image class="arith-svg" src="/images/icons/calculator-white.png" mode="aspectFit" />
+          </view>
+          <view>
+            <view class="card-title">数学口算</view>
+            <view class="list-sub">自定义运算、范围与题量 · 本地生成</view>
+          </view>
+        </view>
+        <view class="round-arrow">
+        <image class="round-arrow-svg" src="/images/icons/arrowRight-brand.png" mode="aspectFit" />
+      </view>
+      </view>
+    </view>
+
+    <view wx:if="{{showKindergarten}}" class="card cognition-card" hover-class="press-soft" bindtap="onCognition">
+      <view class="between">
+        <view class="row">
+          <view class="arith-icon kid-icon">
+            <image class="arith-svg" src="/images/icons/shapes-white.png" mode="aspectFit" />
+          </view>
+          <view>
+            <view class="card-title">幼儿认知</view>
+            <view class="list-sub">颜色、形状、数数、安全常识</view>
+          </view>
+        </view>
+        <view class="round-arrow">
+        <image class="round-arrow-svg" src="/images/icons/arrowRight-brand.png" mode="aspectFit" />
+      </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text>{{selectedLabel}}题库</text>
+    <text class="section-link" bindtap="onAi">AI 出题</text>
+  </view>
+
+  <view wx:if="{{hasBanks}}" class="card specialty-bank-card">
+    <view
+      wx:for="{{banks}}"
+      wx:key="id"
+      class="list-item bank-list-item" hover-class="press-soft"
+      bindtap="onBankTap"
+      data-id="{{item.id}}"
+    >
+      <view class="bank-glyph">
+        <image class="bank-svg" src="/images/icons/library-brand.png" mode="aspectFit" />
+      </view>
+      <view class="flex1">
+        <view class="list-title">{{item.title}}</view>
+        <view class="list-sub">{{item.count}} 题 · {{item.tags}}</view>
+      </view>
+      <view class="badge {{item.verified ? 'badge-ok' : 'badge-warn'}}">{{item.verified ? '已核验' : '未核验'}}</view>
+      <view class="chevron">›</view>
+    </view>
+  </view>
+  <view wx:else class="card">
+    <view class="empty">
+      <view class="empty-title">该科目还没有题库</view>
+      <view class="empty-desc">可以用 AI 工坊生成 DPQB 题库后导入，或直接导入已有文件。</view>
+      <view class="row empty-actions">
+        <button class="btn btn-primary btn-sm" bindtap="onAi">AI 生成题目</button>
+        <button class="btn btn-ghost btn-sm" bindtap="onImport">导入题库</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text>巩固与拓展</text>
+  </view>
+  <view class="grid-2 specialty-actions">
+    <view class="tile action-tile" hover-class="press" bindtap="onReview">
+      <view class="tile-icon" style="background: #FF9F43;">
+        <image class="tile-svg" src="/images/icons/refresh-white.png" mode="aspectFit" />
+      </view>
+      <view class="tile-label">错题与复习</view>
+      <view class="tile-sub">{{mistakeCount}} 道错题 · {{dueCount}} 道到期</view>
+    </view>
+    <view class="tile action-tile" hover-class="press" bindtap="onReport">
+      <view class="tile-icon" style="background: #FF7B9C;">
+        <image class="tile-svg" src="/images/icons/chart-white.png" mode="aspectFit" />
+      </view>
+      <view class="tile-label">学习报告</view>
+      <view class="tile-sub">查看正确率与薄弱点</view>
+    </view>
+    <view class="tile action-tile" hover-class="press" bindtap="onAi">
+      <view class="tile-icon" style="background: #B57BFF;">
+        <image class="tile-svg" src="/images/icons/sparkle-white.png" mode="aspectFit" />
+      </view>
+      <view class="tile-label">AI 工坊</view>
+      <view class="tile-sub">生成提示词，外部 AI 出题</view>
+    </view>
+    <view class="tile action-tile" hover-class="press" bindtap="onImport">
+      <view class="tile-icon" style="background: #7A9BFF;">
+        <image class="tile-svg" src="/images/icons/import-white.png" mode="aspectFit" />
+      </view>
+      <view class="tile-label">导入题库</view>
+      <view class="tile-sub">DPQB / JSONL / 文本</view>
+    </view>
+  </view>
+
+  <view class="notice notice-warn" wx:if="{{!hasMistakes}}">
+    当前没有错题。完成练习并交卷后，错题会自动进入复习队列。
+  </view>
+
+  <view class="safe-bottom"></view>
+  </block>
+</view>
+
+
+

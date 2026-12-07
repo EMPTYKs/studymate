@@ -1,0 +1,37 @@
+<view class="page guide-page" style="--scale: {{fontScale}};">
+  <view class="guide-head">
+    <view class="hero-title">使用引导</view>
+    <view class="hero-sub">第 {{step + 1}} / {{total}} 步 · 可随时跳过，不阻塞练习</view>
+    <view class="progress" style="margin-top: 8px;">
+      <view class="progress-inner" style="width: {{progress}}%;"></view>
+    </view>
+  </view>
+
+  <view class="guide-card">
+    <view class="guide-icon" style="background: {{current.color}};">{{current.icon}}</view>
+    <view class="guide-title">{{current.title}}</view>
+    <view class="guide-points">
+      <view wx:for="{{current.points}}" wx:key="*this" class="guide-point">
+        <text class="guide-dot">•</text>
+        <text class="flex1">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="step-dots">
+    <view
+      wx:for="{{steps}}"
+      wx:key="title"
+      class="step-dot {{index === step ? 'dot-active' : ''}} {{index < step ? 'dot-done' : ''}}"
+    ></view>
+  </view>
+
+  <view class="guide-actions">
+    <button class="btn btn-ghost flex1" bindtap="onSkip">跳过</button>
+    <button class="btn btn-primary flex1" bindtap="onNext">{{isLast ? '开始学习' : '下一步'}}</button>
+  </view>
+
+  <view class="notice">
+    引导只在需要时查看，不影响直接开始练习。之后可在「我的 → 使用引导」重新打开。
+  </view>
+</view>

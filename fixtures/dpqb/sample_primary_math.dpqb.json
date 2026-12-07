@@ -1,0 +1,149 @@
+{
+  "format": "DPQB",
+  "schemaVersion": "3.0.0",
+  "manifest": {
+    "packageId": "pkg_demo_math_g3",
+    "revision": 1,
+    "source": "user_created",
+    "language": "zh-CN",
+    "verificationStatus": "unverified"
+  },
+  "bank": {
+    "id": "bank_demo_math_g3",
+    "title": "三年级数学 · 长方形与口算",
+    "stage": "primary",
+    "grade": 3,
+    "term": "first",
+    "subject": "math",
+    "tags": ["示例", "长方形", "口算"],
+    "description": "可直接导入的 DPQB 3.0 示例，包含参数化图形题。"
+  },
+  "curriculum": {
+    "schoolSystem": "6-3",
+    "academicYear": "2026-2027",
+    "edition": "custom",
+    "scopeVerified": false
+  },
+  "generation": {
+    "taskId": "task_demo_1",
+    "batchIndex": 1,
+    "totalBatches": 1
+  },
+  "assets": [
+    {
+      "id": "d1",
+      "type": "diagram",
+      "diagramType": "rectangle",
+      "parameters": {
+        "width": 8,
+        "height": 5,
+        "unit": "厘米",
+        "showLabels": true
+      },
+      "visibility": "question",
+      "alt": "长8厘米、宽5厘米的长方形"
+    }
+  ],
+  "materials": [],
+  "questions": [
+    {
+      "id": "q1",
+      "revision": 1,
+      "subject": "math",
+      "type": "number_input",
+      "difficulty": 2,
+      "score": 5,
+      "knowledgePointIds": ["k1"],
+      "content": [
+        { "type": "text", "value": "计算下面长方形的周长。" },
+        { "type": "diagram", "assetId": "d1" }
+      ],
+      "interaction": { "type": "number_input", "unit": "厘米", "keyboard": "number" },
+      "speech": { "language": "zh-CN", "text": "长八厘米，宽五厘米，求周长。" },
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "q2",
+      "revision": 1,
+      "subject": "math",
+      "type": "single_choice",
+      "difficulty": 1,
+      "score": 5,
+      "knowledgePointIds": ["k2"],
+      "content": [{ "type": "text", "value": "下面哪个算式的结果等于 12？" }],
+      "interaction": {
+        "type": "single_choice",
+        "options": [
+          { "id": "A", "text": "3 × 5" },
+          { "id": "B", "text": "4 × 3" },
+          { "id": "C", "text": "5 × 5" }
+        ]
+      },
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "q3",
+      "revision": 1,
+      "subject": "math",
+      "type": "true_false",
+      "difficulty": 1,
+      "score": 5,
+      "knowledgePointIds": ["k2"],
+      "content": [{ "type": "text", "value": "判断：正方形的四条边一样长。" }],
+      "interaction": { "type": "true_false" },
+      "verificationStatus": "unverified"
+    }
+  ],
+  "answerKeys": [
+    {
+      "questionId": "q1",
+      "revision": 1,
+      "answer": { "rule": "number", "value": "26", "unit": "厘米", "tolerance": 0 }
+    },
+    {
+      "questionId": "q2",
+      "revision": 1,
+      "answer": { "rule": "choice", "values": ["B"] }
+    },
+    {
+      "questionId": "q3",
+      "revision": 1,
+      "answer": { "rule": "boolean", "value": true }
+    }
+  ],
+  "explanations": [
+    {
+      "questionId": "q1",
+      "revision": 1,
+      "summary": "长方形周长 = （长 + 宽）× 2。",
+      "steps": ["8 + 5 = 13", "13 × 2 = 26 厘米"],
+      "commonMistakes": ["忘记乘 2", "把周长当面积计算"]
+    },
+    {
+      "questionId": "q2",
+      "revision": 1,
+      "summary": "4 × 3 = 12。",
+      "steps": ["3 × 5 = 15", "4 × 3 = 12", "5 × 5 = 25"]
+    },
+    {
+      "questionId": "q3",
+      "revision": 1,
+      "summary": "正方形四条边都相等。",
+      "steps": ["正方形的定义：四条边相等、四个角都是直角。"]
+    }
+  ],
+  "rubrics": [],
+  "knowledgePoints": [
+    { "id": "k1", "name": "长方形周长", "subject": "math" },
+    { "id": "k2", "name": "表内乘法与图形认识", "subject": "math" }
+  ],
+  "policies": {
+    "mode": "practice",
+    "gradingMode": "final_submit",
+    "shuffleQuestions": false,
+    "shuffleOptions": true,
+    "showAnswerBeforeSubmit": false,
+    "showAnalysisBeforeSubmit": false
+  },
+  "extensions": {}
+}

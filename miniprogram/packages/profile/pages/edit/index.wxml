@@ -1,0 +1,131 @@
+<view class="page page-tight edit-page" style="--scale: {{fontScale}};">
+  <view class="head">
+    <view class="eyebrow">PROFILE & TEXTBOOK</view>
+    <view class="hero-title">档案与教材</view>
+    <view class="hero-sub">每个孩子独立档案；题库共享，学习记录隔离</view>
+  </view>
+
+  <view class="section-title">
+    <text>学习档案</text>
+    <text class="section-link" bindtap="onNewProfile">+ 新建</text>
+  </view>
+  <scroll-view scroll-x class="profile-scroll">
+    <view class="profile-chips">
+      <view
+        wx:for="{{profiles}}"
+        wx:key="id"
+        class="profile-chip {{item.active ? 'chip-active' : ''}}"
+        bindtap="onProfileTap"
+        data-id="{{item.id}}"
+      >
+        <view class="chip-name">{{item.name}}</view>
+        <view class="chip-sub">{{item.summary}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="card">
+    <view class="card-title">{{isNew ? '新建档案' : '编辑档案'}}</view>
+    <view class="field">
+      <view class="field-label">昵称（只需昵称，不要求真实姓名）</view>
+      <input class="input" value="{{name}}" placeholder="例如：小星" bindinput="onNameInput" maxlength="12" />
+    </view>
+    <view class="field">
+      <view class="field-label">学段</view>
+      <picker range="{{stageOptions}}" value="{{stageIndex}}" bindchange="onStageChange">
+        <view class="picker-box"><text>{{stageOptions[stageIndex]}}</text><text class="chevron">›</text></view>
+      </picker>
+    </view>
+    <view wx:if="{{!isAdult}}" class="grid-2">
+      <view class="field">
+        <view class="field-label">年级</view>
+        <picker range="{{grades}}" range-key="label" value="{{gradeIndex}}" bindchange="onGradeChange">
+          <view class="picker-box"><text>{{grades[gradeIndex].label}}</text><text class="chevron">›</text></view>
+        </picker>
+      </view>
+      <view class="field">
+        <view class="field-label">学期</view>
+        <picker range="{{termOptions}}" value="{{termIndex}}" bindchange="onTermChange">
+          <view class="picker-box"><text>{{termOptions[termIndex]}}</text><text class="chevron">›</text></view>
+        </picker>
+      </view>
+    </view>
+    <view wx:if="{{!isAdult}}" class="field">
+      <view class="field-label">学制</view>
+      <picker range="{{systemOptions}}" value="{{systemIndex}}" bindchange="onSystemChange">
+        <view class="picker-box"><text>{{systemOptions[systemIndex]}}</text><text class="chevron">›</text></view>
+      </picker>
+    </view>
+    <view wx:if="{{isAdult}}" class="notice notice-soft" style="margin-bottom: 12px;">
+      成人模式：没有默认题库，也不区分年级与教材。写下你要练的题目要求，生成固定 DPQB 格式的提示词，交给外部 AI 出题后粘贴导入即可刷题。
+    </view>
+
+    <button class="btn btn-primary btn-block" bindtap="onSaveBasics" disabled="{{saving}}">保存档案</button>
+    <view class="row" style="margin-top: 7px;">
+      <button wx:if="{{isNew}}" class="btn btn-ghost btn-sm flex1" bindtap="onNewProfileCancel">取消新建</button>
+      <button wx:else class="btn btn-ghost btn-sm flex1" bindtap="onDeleteProfile">删除该档案</button>
+    </view>
+  </view>
+
+  <block wx:if="{{!isAdult}}">
+  <view class="section-title"><text>教材与范围</text></view>
+  <view class="card">
+    <view class="muted" style="margin-bottom: 8px;">
+      精确教材目录需核验后启用。未核验时按下方「已学范围」或通用教学范围出题；不允许跨范围。
+    </view>
+    <view class="field">
+      <view class="field-label">科目</view>
+      <picker range="{{subjects}}" range-key="name" value="{{subjectIndex}}" bindchange="onSubjectChange">
+        <view class="picker-box"><text>{{subjectName}}</text><text class="chevron">›</text></view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="field-label">教材版本</view>
+      <input class="input" value="{{edition}}" placeholder="例如：人教版 2024 修订 / 自定义" bindinput="onEditionInput" maxlength="40" />
+    </view>
+    <view class="switch-row">
+      <view>
+        <view class="list-title">教材目录已核验</view>
+        <view class="list-sub">开启后请在下方写明已核验单元</view>
+      </view>
+      <switch checked="{{editionVerified}}" bindchange="onVerifiedChange" color="#3B6EF6" />
+    </view>
+    <view class="field">
+      <view class="field-label">范围模式</view>
+      <picker range="{{scopeModes}}" value="{{scopeIndex}}" bindchange="onScopeModeChange">
+        <view class="picker-box"><text>{{scopeModes[scopeIndex]}}</text><text class="chevron">›</text></view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="field-label">已学范围 / 已核验单元</view>
+      <textarea class="textarea" value="{{verifiedScope}}" placeholder="例如：第三单元 长方形和正方形；或粘贴目录" bindinput="onScopeInput" maxlength="2000" />
+    </view>
+    <view class="field">
+      <view class="field-label">禁止范围（可选）</view>
+      <input class="input" value="{{excludedScope}}" placeholder="例如：不练习未学的除法" bindinput="onExcludedInput" maxlength="200" />
+    </view>
+    <button class="btn btn-primary btn-block" bindtap="onSaveTextbook">保存该科目教材设置</button>
+  </view>
+
+  <view wx:if="{{textbooks.length > 0}}" class="card">
+    <view class="card-title">已配置科目</view>
+    <view wx:for="{{textbooks}}" wx:key="subject" class="list-item">
+      <view class="flex1">
+        <view class="list-title">{{item.subjectLabel}}</view>
+        <view class="list-sub">{{item.edition}} · {{item.verifiedText}}</view>
+      </view>
+      <text class="remove-link" bindtap="onRemoveTextbook" data-subject="{{item.subject}}">移除</text>
+    </view>
+  </view>
+
+  <view class="notice notice-warn">
+    教材与年级配置只用于出题范围提示，不会自动同步出版社最新目录。看到「未核验」时请勿当作精确教材章节。
+  </view>
+</block>
+
+  <view wx:if="{{isAdult}}" class="notice notice-soft">
+    成人模式的所有题目都来自你生成并导入的题包；应用不内置任何成人题目，也不会上传你的题目与作答。
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

@@ -1,0 +1,204 @@
+<view class="page ai-page" style="--scale: {{fontScale}};">
+  <view class="head">
+    <view class="eyebrow">AI WORKSHOP</view>
+    <view class="hero-title">AI 工坊</view>
+    <view class="hero-sub">{{profileName}} · {{profileSummary}}</view>
+  </view>
+
+  <view class="notice">
+    本小程序不内置任何模型密钥，也不自动调用外部 AI。这里生成严谨提示词，你复制到 DeepSeek、豆包、Claude、ChatGPT 等工具，再把结果导入题库。
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="field-label">任务类型</view>
+      <picker range="{{taskOptions}}" range-key="label" value="{{taskIndex}}" bindchange="onTaskTypeChange">
+        <view class="picker-box">
+          <text>{{taskLabel}}</text>
+          <text class="chevron">›</text>
+        </view>
+      </picker>
+      <view class="muted field-hint">{{taskDescription}}</view>
+    </view>
+
+    <view class="field" wx:if="{{!isCustom}}">
+      <view class="field-label">科目</view>
+      <picker range="{{subjects}}" range-key="name" value="{{subjectIndex}}" bindchange="onSubjectChange">
+        <view class="picker-box">
+          <text>{{subjectName}}</text>
+          <text class="chevron">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view wx:if="{{isCustom}}" class="custom-config">
+      <view class="custom-tip">
+        适用于考公、考博、职业资格、考研或任意自定义场景。题目仍按 DPQB 结构生成，可直接导入题库。
+      </view>
+      <view class="preset-row">
+        <view
+          wx:for="{{scenarioPresets}}"
+          wx:key="label"
+          class="chip"
+          bindtap="onScenarioPresetTap"
+          data-index="{{index}}"
+        >{{item.label}}</view>
+      </view>
+      <view class="field">
+        <view class="field-label">考试 / 学习场景</view>
+        <input
+          class="input"
+          value="{{customScenario}}"
+          placeholder="例如：公务员考试 行测 / 考博英语 / 教师资格证"
+          bindinput="onCustomScenarioInput"
+          maxlength="60"
+        />
+      </view>
+      <view class="field">
+        <view class="field-label">科目 / 内容</view>
+        <input
+          class="input"
+          value="{{customSubject}}"
+          placeholder="例如：数量关系、言语理解、考博英语、专业课"
+          bindinput="onCustomSubjectInput"
+          maxlength="60"
+        />
+      </view>
+      <view class="field">
+        <view class="field-label">题型 / 配比（可选）</view>
+        <input
+          class="input"
+          value="{{customTypePlan}}"
+          placeholder="例如：单选50%、判断20%、填空30%；或只出单选题"
+          bindinput="onCustomTypePlanInput"
+          maxlength="100"
+        />
+      </view>
+      <view class="field">
+        <view class="field-label">自定义提示词正文</view>
+        <textarea
+          class="textarea custom-body"
+          value="{{customBody}}"
+          placeholder="例如：围绕行测数量关系出题，侧重工程问题与行程问题；每题给出解题步骤和易错点。"
+          bindinput="onCustomBodyInput"
+          maxlength="3000"
+        />
+        <view class="muted field-hint">你写的要求会放在提示词前部，严格的 DPQB 导入格式要求会自动追加到最后。</view>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">题量</view>
+      <view class="chip-wrap">
+        <view
+          wx:for="{{counts}}"
+          wx:key="value"
+          class="chip {{count === item.value ? 'chip-active' : ''}}"
+          bindtap="onCountTap"
+          data-value="{{item.value}}"
+        >{{item.label}}</view>
+      </view>
+      <view class="muted field-hint">题型分配：{{distributionText}}</view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">输出格式</view>
+      <view class="chip-wrap">
+        <view
+          wx:for="{{modes}}"
+          wx:key="key"
+          class="chip {{mode === item.key ? 'chip-active' : ''}}"
+          bindtap="onModeTap"
+          data-key="{{item.key}}"
+        >{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="switch-row">
+      <view>
+        <view class="list-title">包含朗读文本</view>
+        <view class="list-sub">为题干提供 speech，不泄露答案</view>
+      </view>
+      <switch checked="{{includeSpeech}}" bindchange="onSpeechChange" color="#3B6EF6" />
+    </view>
+    <view class="switch-row">
+      <view>
+        <view class="list-title">包含题图</view>
+        <view class="list-sub">只允许参数图或真实 Base64 图片</view>
+      </view>
+      <switch checked="{{includeImages}}" bindchange="onImagesChange" color="#3B6EF6" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">{{isCustom ? '考察范围 / 补充要求（可选）' : '额外要求（可选）'}}</view>
+      <textarea
+        class="textarea"
+        placeholder="{{isCustom ? '例如：只考数量关系；难度中等；不要图形题' : '例如：多出生活情境题；避免两位以上进位；答案用分数表示'}}"
+        value="{{requirements}}"
+        bindinput="onRequirementsInput"
+        maxlength="1000"
+      />
+    </view>
+
+    <button class="btn btn-primary btn-block" bindtap="onGenerate" disabled="{{generating}}">
+      {{generating ? '生成中…' : '生成提示词'}}
+    </button>
+  </view>
+
+  <view wx:if="{{prompt}}" class="card">
+    <view class="between">
+      <view class="card-title">提示词</view>
+      <view class="row" style="gap: 6px;">
+        <view class="badge badge-brand">严格导入格式</view>
+        <view class="badge">{{promptLength}} 字符</view>
+      </view>
+    </view>
+    <view class="prompt-title">{{promptTitle}}</view>
+    <scroll-view scroll-y class="prompt-box">
+      <text class="prompt-text" user-select>{{prompt}}</text>
+    </scroll-view>
+    <view class="muted prompt-note">末尾已自动追加 DPQB 格式硬约束与自检清单；AI 输出可直接粘贴回导入页。</view>
+    <view class="row" style="margin-top: 8px;">
+      <button class="btn btn-primary flex1" bindtap="onCopy">复制提示词</button>
+      <button class="btn btn-ghost flex1" bindtap="onExportPrompt" disabled="{{exporting}}">
+        {{exporting ? '导出中…' : '导出文件'}}
+      </button>
+    </view>
+    <button class="btn btn-ghost btn-block btn-sm" style="margin-top: 8px;" bindtap="onImport">去导入结果</button>
+  </view>
+
+  <view class="section-title">
+    <text>本地任务记录</text>
+    <text class="muted">{{tasks.length}} 条</text>
+  </view>
+  <view wx:if="{{tasks.length > 0}}" class="card">
+    <view wx:for="{{tasks}}" wx:key="id" class="list-item" bindtap="onTaskTap" data-id="{{item.id}}">
+      <view class="flex1">
+        <view class="list-title">{{item.title}}</view>
+        <view class="list-sub">{{item.created}} · {{item.status}}</view>
+      </view>
+      <text class="task-delete" catchtap="onDeleteTask" data-id="{{item.id}}">删除</text>
+      <view class="chevron">›</view>
+    </view>
+  </view>
+  <view wx:else class="card">
+    <view class="empty">
+      <view class="empty-title">还没有生成记录</view>
+      <view class="empty-desc">选择任务类型并生成提示词后，会保存在本机，方便再次复制。</view>
+    </view>
+  </view>
+
+  <view class="steps-card">
+    <view class="section-title" style="margin-top: 0;"><text>使用流程</text></view>
+    <view class="flow-step"><text class="flow-num">1</text>选择任务与范围，生成提示词</view>
+    <view class="flow-step"><text class="flow-num">2</text>复制到外部 AI，发送并等待结果</view>
+    <view class="flow-step"><text class="flow-num">3</text>保存 AI 返回的 JSON/文本，用「导入题库」带回</view>
+    <view class="flow-step"><text class="flow-num">4</text>预览校验，确认后开始练习</view>
+  </view>
+
+  <view class="notice notice-warn">
+    AI 生成内容可能存在事实错误。导入后会保留「未核验」标记，重要内容请家长复核。
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>
